@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/chapp/OneDrive/Desktop/hospital-appointment-booking",
+  "configFile": null,
+  "mode": "development",
+  "pid": 8156,
+  "startTime": "win32:639327500126309761",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
