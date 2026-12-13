@@ -7,7 +7,7 @@
 
     <meta
         name="description"
-        content="Hospital Appointment Booking - Find doctors and book appointments easily."
+        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering and appointment booking."
     >
 
     <title>CarePlus Hospital | Appointment Booking</title>
@@ -22,7 +22,7 @@
 
         <div class="container header-content">
 
-            <a href="#" class="logo">
+            <a href="#home" class="logo">
                 <span class="logo-icon">✚</span>
                 <span>CarePlus</span>
             </a>
@@ -31,6 +31,7 @@
                 <a href="#home">Home</a>
                 <a href="#services">Services</a>
                 <a href="#doctors">Doctors</a>
+                <a href="#dashboard">Find Doctor</a>
                 <a href="#about">About</a>
             </nav>
 
@@ -66,13 +67,15 @@
                     </p>
 
                     <div class="hero-actions">
+
                         <a href="#appointment" class="primary-button">
                             Book an Appointment
                         </a>
 
-                        <a href="#doctors" class="secondary-button">
+                        <a href="#dashboard" class="secondary-button">
                             Find a Doctor
                         </a>
+
                     </div>
 
                     <div class="hero-stats">
@@ -141,34 +144,45 @@
 
                     <article class="service-card">
                         <div class="service-icon">🩺</div>
+
                         <h3>General Consultation</h3>
+
                         <p>
                             Consult experienced doctors for your
                             general healthcare needs.
                         </p>
                     </article>
 
+
                     <article class="service-card">
                         <div class="service-icon">❤️</div>
+
                         <h3>Cardiology</h3>
+
                         <p>
                             Professional heart care and cardiovascular
                             health consultations.
                         </p>
                     </article>
 
+
                     <article class="service-card">
                         <div class="service-icon">🧠</div>
+
                         <h3>Neurology</h3>
+
                         <p>
                             Expert care for neurological conditions
                             and brain health.
                         </p>
                     </article>
 
+
                     <article class="service-card">
                         <div class="service-icon">👶</div>
+
                         <h3>Pediatrics</h3>
+
                         <p>
                             Specialized healthcare services for
                             children and young patients.
@@ -204,39 +218,211 @@
 
                     <article class="doctor-card">
 
-                        <div class="doctor-avatar">👨‍⚕️</div>
+                        <div class="doctor-avatar">
+                            👨‍⚕️
+                        </div>
 
                         <div class="doctor-info">
+
                             <h3>Dr. Arun Kumar</h3>
+
                             <span>Cardiologist</span>
-                            <p>12+ years experience</p>
+
+                            <p>
+                                12+ years experience
+                            </p>
+
                         </div>
 
                     </article>
 
+
                     <article class="doctor-card">
 
-                        <div class="doctor-avatar">👩‍⚕️</div>
+                        <div class="doctor-avatar">
+                            👩‍⚕️
+                        </div>
 
                         <div class="doctor-info">
+
                             <h3>Dr. Priya Sharma</h3>
+
                             <span>Neurologist</span>
-                            <p>10+ years experience</p>
+
+                            <p>
+                                10+ years experience
+                            </p>
+
                         </div>
 
                     </article>
+
 
                     <article class="doctor-card">
 
-                        <div class="doctor-avatar">👨‍⚕️</div>
+                        <div class="doctor-avatar">
+                            👨‍⚕️
+                        </div>
 
                         <div class="doctor-info">
+
                             <h3>Dr. Rahul Reddy</h3>
+
                             <span>General Physician</span>
-                            <p>8+ years experience</p>
+
+                            <p>
+                                8+ years experience
+                            </p>
+
                         </div>
 
                     </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INTERACTIVE DASHBOARD ================= -->
+        <section class="dashboard section" id="dashboard">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Interactive Dashboard
+                    </span>
+
+                    <h2>
+                        Find Your Doctor
+                    </h2>
+
+                    <p>
+                        Search and filter doctors in real-time based
+                        on their name, specialty, and availability.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTER PANEL -->
+                <div class="filter-panel">
+
+                    <div class="filter-group">
+
+                        <label for="doctorSearch">
+                            Search Doctor
+                        </label>
+
+                        <input
+                            type="search"
+                            id="doctorSearch"
+                            placeholder="Search by doctor name..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="specialtyFilter">
+                            Specialty
+                        </label>
+
+                        <select id="specialtyFilter">
+
+                            <option value="all">
+                                All Specialties
+                            </option>
+
+                            <option value="Cardiologist">
+                                Cardiology
+                            </option>
+
+                            <option value="Neurologist">
+                                Neurology
+                            </option>
+
+                            <option value="General Physician">
+                                General Medicine
+                            </option>
+
+                            <option value="Pediatrician">
+                                Pediatrics
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="availabilityFilter">
+                            Availability
+                        </label>
+
+                        <select id="availabilityFilter">
+
+                            <option value="all">
+                                All Doctors
+                            </option>
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="Unavailable">
+                                Unavailable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD STATUS -->
+                <div
+                    class="dashboard-status"
+                    id="dashboardStatus"
+                    aria-live="polite"
+                >
+                    Showing all doctors
+                </div>
+
+
+                <!-- DYNAMIC DOCTORS -->
+                <div
+                    class="dynamic-doctor-grid"
+                    id="doctorList"
+                >
+                </div>
+
+
+                <!-- NO RESULTS -->
+                <div
+                    class="no-results"
+                    id="noResults"
+                    hidden
+                >
+
+                    <div class="no-results-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        No doctors found
+                    </h3>
+
+                    <p>
+                        Try changing your search or filter options.
+                    </p>
 
                 </div>
 
@@ -252,9 +438,13 @@
 
                 <div class="appointment-text">
 
-                    <span class="eyebrow">Easy Booking</span>
+                    <span class="eyebrow">
+                        Easy Booking
+                    </span>
 
-                    <h2>Book Your Appointment</h2>
+                    <h2>
+                        Book Your Appointment
+                    </h2>
 
                     <p>
                         Schedule your visit with one of our specialists.
@@ -262,50 +452,118 @@
                     </p>
 
                     <ul class="appointment-features">
-                        <li>✓ Experienced medical professionals</li>
-                        <li>✓ Convenient appointment scheduling</li>
-                        <li>✓ Quality patient-focused care</li>
+
+                        <li>
+                            ✓ Experienced medical professionals
+                        </li>
+
+                        <li>
+                            ✓ Convenient appointment scheduling
+                        </li>
+
+                        <li>
+                            ✓ Quality patient-focused care
+                        </li>
+
                     </ul>
 
                 </div>
 
-                <form class="appointment-form">
+
+                <!-- APPOINTMENT FORM -->
+                <form
+                    class="appointment-form"
+                    id="appointmentForm"
+                    novalidate
+                >
+
+                    <div
+                        class="form-message"
+                        id="formMessage"
+                        aria-live="polite"
+                    >
+                    </div>
+
 
                     <div class="form-group">
-                        <label for="name">Full Name</label>
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
                         <input
                             type="text"
                             id="name"
                             name="name"
                             placeholder="Enter your name"
+                            autocomplete="name"
                         >
+
+                        <small
+                            class="field-error"
+                            id="nameError"
+                        >
+                        </small>
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="email">Email Address</label>
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="Enter your email"
+                            autocomplete="email"
                         >
+
+                        <small
+                            class="field-error"
+                            id="emailError"
+                        >
+                        </small>
+
                     </div>
+
 
                     <div class="form-row">
 
                         <div class="form-group">
-                            <label for="date">Appointment Date</label>
+
+                            <label for="date">
+                                Appointment Date
+                            </label>
+
                             <input
                                 type="date"
                                 id="date"
                                 name="date"
                             >
+
+                            <small
+                                class="field-error"
+                                id="dateError"
+                            >
+                            </small>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="department">Department</label>
 
-                            <select id="department" name="department">
+                        <div class="form-group">
+
+                            <label for="department">
+                                Department
+                            </label>
+
+                            <select
+                                id="department"
+                                name="department"
+                            >
 
                                 <option value="">
                                     Select department
@@ -329,11 +587,21 @@
 
                             </select>
 
+                            <small
+                                class="field-error"
+                                id="departmentError"
+                            >
+                            </small>
+
                         </div>
 
                     </div>
 
-                    <button type="submit" class="primary-button form-button">
+
+                    <button
+                        type="submit"
+                        class="primary-button form-button"
+                    >
                         Request Appointment
                     </button>
 
@@ -350,30 +618,56 @@
             <div class="container about-content">
 
                 <div class="about-card">
-                    <span class="about-number">01</span>
-                    <h3>Patient First</h3>
+
+                    <span class="about-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Patient First
+                    </h3>
+
                     <p>
                         We focus on providing comfortable,
                         respectful, and patient-centered care.
                     </p>
+
                 </div>
 
+
                 <div class="about-card">
-                    <span class="about-number">02</span>
-                    <h3>Expert Care</h3>
+
+                    <span class="about-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Expert Care
+                    </h3>
+
                     <p>
                         Our specialists bring experience and
                         professional knowledge to every consultation.
                     </p>
+
                 </div>
 
+
                 <div class="about-card">
-                    <span class="about-number">03</span>
-                    <h3>Easy Access</h3>
+
+                    <span class="about-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Easy Access
+                    </h3>
+
                     <p>
                         Simple appointment booking helps you
                         connect with healthcare professionals.
                     </p>
+
                 </div>
 
             </div>
@@ -389,29 +683,62 @@
         <div class="container footer-content">
 
             <div>
-                <a href="#" class="logo footer-logo">
-                    <span class="logo-icon">✚</span>
-                    <span>CarePlus</span>
+
+                <a
+                    href="#home"
+                    class="logo footer-logo"
+                >
+
+                    <span class="logo-icon">
+                        ✚
+                    </span>
+
+                    <span>
+                        CarePlus
+                    </span>
+
                 </a>
 
                 <p>
                     Making healthcare easier and more accessible.
                 </p>
+
             </div>
 
+
             <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#services">Services</a>
-                <a href="#doctors">Doctors</a>
-                <a href="#appointment">Appointments</a>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <a href="#doctors">
+                    Doctors
+                </a>
+
+                <a href="#dashboard">
+                    Find Doctor
+                </a>
+
+                <a href="#appointment">
+                    Appointments
+                </a>
+
             </div>
 
         </div>
 
+
         <div class="container copyright">
+
             <p>
                 © 2026 CarePlus Hospital. All rights reserved.
             </p>
+
         </div>
 
     </footer>
@@ -422,3 +749,11 @@
 </body>
 
 </html>
+```
+
+### Ippudu
+
+1. `Ctrl + S`
+2. **`style.css` current full code ikkada paste cheyyi.**
+
+Daanini kuda **motham replace chesi**, Task 1 design + Task 2 dashboard + mobile responsive CSS anni kalipi complete `style.css` ista.

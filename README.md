@@ -1,12 +1,16 @@
 # 🏥 Hospital Appointment Booking
 
-A responsive and user-friendly **Hospital Appointment Booking** landing page built using **HTML5 and CSS3**.
+A responsive and interactive **Hospital Appointment Booking** website built using **HTML5, CSS3, and Vanilla JavaScript**.
 
-## 📌 Day 9 - Task 1
+## 📌 Day 9 - Task 1 & Task 2
 
-This project focuses on **Semantic Layouts & Styling** for a hospital appointment booking website.
+This project focuses on **Semantic Layouts, Styling, and Interactivity with Vanilla JavaScript** for a hospital appointment booking website.
 
-### ✨ Features
+---
+
+## ✨ Features
+
+### 🏗️ Task 1 - Semantic Layouts & Styling
 
 - Semantic HTML5 structure
 - Responsive navigation
@@ -18,17 +22,71 @@ This project focuses on **Semantic Layouts & Styling** for a hospital appointmen
 - Responsive footer
 - Flexbox layouts
 - CSS Grid layouts
-- Responsive design for desktop, tablet, and mobile devices
+- Responsive design
 - Clean typography and spacing
 - Hover effects and visual styling
+
+### ⚡ Task 2 - Vanilla JavaScript Interactivity
+
+- Doctor search functionality
+- Search doctors by name or specialty
+- Specialty filtering
+- Availability filtering
+- Dynamic doctor cards
+- Real-time filtering
+- No-results message
+- Appointment form validation
+- Name validation
+- Email validation
+- Appointment date validation
+- Department validation
+- Error messages
+- Success messages
+- Real-time form feedback
+- Edge-case handling
+
+---
+
+## 🩺 Interactive Doctor Dashboard
+
+The doctor dashboard allows users to:
+
+- Search for doctors
+- Filter doctors by specialty
+- Filter doctors by availability
+- View dynamically generated doctor information
+- Combine search and filters
+- Handle cases where no matching doctors are found
+
+---
+
+## 📋 Appointment Form Validation
+
+The appointment form validates:
+
+- Patient name
+- Email address
+- Appointment date
+- Department selection
+
+Invalid inputs display appropriate error messages.
+
+Valid submissions display a success message.
+
+---
 
 ## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
+- Vanilla JavaScript
 - Flexbox
 - CSS Grid
-- Vanilla JavaScript
+- Vite
+
+No external JavaScript libraries were used for Task 2.
+
+---
 
 ## 📱 Responsive Design
 
@@ -37,7 +95,11 @@ The website is designed to work across:
 - Desktop
 - Laptop
 - Tablet
-- Mobile
+- Mobile devices
+
+CSS media queries are used to adapt the layout for different screen sizes.
+
+---
 
 ## 📂 Project Structure
 
@@ -48,51 +110,3 @@ hospital-appointment-booking/
 ├── style.css
 ├── script.js
 └── README.md
-```
-
-## 🚀 How to Run
-
-1. Clone the repository.
-2. Open the project folder in VS Code.
-3. Open the terminal.
-4. Run:
-
-```bash
-npx vite
-```
-
-5. Open the local URL shown in the terminal.
-
-## 🎨 Design Notes
-
-The design uses a clean healthcare-oriented interface with:
-
-- Clear visual hierarchy
-- Consistent spacing
-- Card-based layouts
-- Accessible form controls
-- Responsive grid systems
-- Simple navigation
-
-## ⏱️ Task Timing
-
-Task 1 development time: **To be updated after completion.**
-
-## 🧪 Testing
-
-The website was tested for:
-
-- Desktop responsiveness
-- Tablet responsiveness
-- Mobile responsiveness
-- Navigation links
-- Appointment form layout
-- CSS Grid layout
-- Flexbox layout
-- Basic HTML structure
-
-## 📌 Task Status
-
-**Day 9 - Task 1: Completed**
-
-Task 2 will add interactive functionality using Vanilla JavaScript.
