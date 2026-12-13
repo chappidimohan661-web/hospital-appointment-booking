@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,28 +7,40 @@
 
     <meta
         name="description"
-        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering, bookmarks, appointment booking, local storage persistence and asynchronous API data."
+        content="Accessible Hospital Appointment Booking website with doctor search, filtering, bookmarks, appointment booking, Local Storage persistence and API data."
     >
 
     <title>CarePlus Hospital | Appointment Booking</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
+
+    <!-- Skip link for keyboard and screen-reader users -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
 
     <!-- ================= HEADER ================= -->
     <header class="site-header">
 
         <div class="container header-content">
 
-            <a href="#home" class="logo">
-                <span class="logo-icon">✚</span>
+            <a
+                href="#home"
+                class="logo"
+                aria-label="CarePlus Hospital home"
+            >
+                <span class="logo-icon" aria-hidden="true">+</span>
                 <span>CarePlus</span>
             </a>
 
-            <nav class="main-nav" aria-label="Main Navigation">
-                <a href="#home">Home</a>
+            <nav
+                class="main-nav"
+                aria-label="Main navigation"
+            >
+                <a href="#home" aria-current="page">Home</a>
                 <a href="#services">Services</a>
                 <a href="#doctors">Doctors</a>
                 <a href="#dashboard">Find Doctor</a>
@@ -37,7 +48,11 @@
                 <a href="#about">About</a>
             </nav>
 
-            <a href="#appointment" class="header-button">
+            <a
+                href="#appointment"
+                class="header-button"
+                aria-label="Book a hospital appointment"
+            >
                 Book Appointment
             </a>
 
@@ -47,18 +62,24 @@
 
 
     <!-- ================= MAIN ================= -->
-    <main>
+    <main id="main-content">
 
         <!-- ================= HERO ================= -->
-        <section class="hero" id="home">
+        <section
+            class="hero"
+            id="home"
+            aria-labelledby="hero-title"
+        >
 
             <div class="container hero-content">
 
                 <div class="hero-text">
 
-                    <span class="eyebrow">Trusted Healthcare</span>
+                    <span class="eyebrow">
+                        Trusted Healthcare
+                    </span>
 
-                    <h1>
+                    <h1 id="hero-title">
                         Your Health,
                         <span>Our Priority.</span>
                     </h1>
@@ -70,17 +91,28 @@
 
                     <div class="hero-actions">
 
-                        <a href="#appointment" class="primary-button">
+                        <a
+                            href="#appointment"
+                            class="primary-button"
+                            aria-label="Go to appointment booking form"
+                        >
                             Book an Appointment
                         </a>
 
-                        <a href="#dashboard" class="secondary-button">
+                        <a
+                            href="#dashboard"
+                            class="secondary-button"
+                            aria-label="Go to doctor search"
+                        >
                             Find a Doctor
                         </a>
 
                     </div>
 
-                    <div class="hero-stats">
+                    <div
+                        class="hero-stats"
+                        aria-label="Hospital statistics"
+                    >
 
                         <div class="stat">
                             <strong>50+</strong>
@@ -101,9 +133,17 @@
 
                 </div>
 
-                <div class="hero-card">
+                <div
+                    class="hero-card"
+                    aria-label="Quality healthcare information"
+                >
 
-                    <div class="card-icon">🏥</div>
+                    <div
+                        class="card-icon"
+                        aria-hidden="true"
+                    >
+                        +
+                    </div>
 
                     <h2>Quality Healthcare</h2>
 
@@ -113,8 +153,11 @@
                     </p>
 
                     <div class="availability">
-                        <span class="status-dot"></span>
-                        Available for appointments
+                        <span
+                            class="status-dot"
+                            aria-hidden="true"
+                        ></span>
+                        <span>Available for appointments</span>
                     </div>
 
                 </div>
@@ -125,15 +168,23 @@
 
 
         <!-- ================= SERVICES ================= -->
-        <section class="services section" id="services">
+        <section
+            class="services section"
+            id="services"
+            aria-labelledby="services-title"
+        >
 
             <div class="container">
 
                 <div class="section-heading">
 
-                    <span class="eyebrow">Our Services</span>
+                    <span class="eyebrow">
+                        Our Services
+                    </span>
 
-                    <h2>Healthcare Made Simple</h2>
+                    <h2 id="services-title">
+                        Healthcare Made Simple
+                    </h2>
 
                     <p>
                         Get access to essential healthcare services
@@ -142,42 +193,82 @@
 
                 </div>
 
-                <div class="service-grid">
+                <div
+                    class="service-grid"
+                    role="list"
+                    aria-label="Healthcare services"
+                >
 
-                    <article class="service-card">
-                        <div class="service-icon">🩺</div>
+                    <article class="service-card" role="listitem">
+
+                        <div
+                            class="service-icon"
+                            aria-hidden="true"
+                        >
+                            +
+                        </div>
+
                         <h3>General Consultation</h3>
+
                         <p>
                             Consult experienced doctors for your
                             general healthcare needs.
                         </p>
+
                     </article>
 
-                    <article class="service-card">
-                        <div class="service-icon">❤️</div>
+                    <article class="service-card" role="listitem">
+
+                        <div
+                            class="service-icon"
+                            aria-hidden="true"
+                        >
+                            ♥
+                        </div>
+
                         <h3>Cardiology</h3>
+
                         <p>
                             Professional heart care and cardiovascular
                             health consultations.
                         </p>
+
                     </article>
 
-                    <article class="service-card">
-                        <div class="service-icon">🧠</div>
+                    <article class="service-card" role="listitem">
+
+                        <div
+                            class="service-icon"
+                            aria-hidden="true"
+                        >
+                            ●
+                        </div>
+
                         <h3>Neurology</h3>
+
                         <p>
                             Expert care for neurological conditions
                             and brain health.
                         </p>
+
                     </article>
 
-                    <article class="service-card">
-                        <div class="service-icon">👶</div>
+                    <article class="service-card" role="listitem">
+
+                        <div
+                            class="service-icon"
+                            aria-hidden="true"
+                        >
+                            +
+                        </div>
+
                         <h3>Pediatrics</h3>
+
                         <p>
                             Specialized healthcare services for
                             children and young patients.
                         </p>
+
                     </article>
 
                 </div>
@@ -188,15 +279,23 @@
 
 
         <!-- ================= DOCTORS ================= -->
-        <section class="doctors section" id="doctors">
+        <section
+            class="doctors section"
+            id="doctors"
+            aria-labelledby="doctors-title"
+        >
 
             <div class="container">
 
                 <div class="section-heading">
 
-                    <span class="eyebrow">Our Specialists</span>
+                    <span class="eyebrow">
+                        Our Specialists
+                    </span>
 
-                    <h2>Meet Our Doctors</h2>
+                    <h2 id="doctors-title">
+                        Meet Our Doctors
+                    </h2>
 
                     <p>
                         Experienced specialists dedicated to providing
@@ -205,12 +304,19 @@
 
                 </div>
 
-                <div class="doctor-grid">
+                <div
+                    class="doctor-grid"
+                    role="list"
+                    aria-label="Hospital specialist doctors"
+                >
 
-                    <article class="doctor-card">
+                    <article class="doctor-card" role="listitem">
 
-                        <div class="doctor-avatar">
-                            👨‍⚕️
+                        <div
+                            class="doctor-avatar"
+                            aria-hidden="true"
+                        >
+                            AK
                         </div>
 
                         <div class="doctor-info">
@@ -225,10 +331,13 @@
 
                     </article>
 
-                    <article class="doctor-card">
+                    <article class="doctor-card" role="listitem">
 
-                        <div class="doctor-avatar">
-                            👩‍⚕️
+                        <div
+                            class="doctor-avatar"
+                            aria-hidden="true"
+                        >
+                            PS
                         </div>
 
                         <div class="doctor-info">
@@ -243,10 +352,13 @@
 
                     </article>
 
-                    <article class="doctor-card">
+                    <article class="doctor-card" role="listitem">
 
-                        <div class="doctor-avatar">
-                            👨‍⚕️
+                        <div
+                            class="doctor-avatar"
+                            aria-hidden="true"
+                        >
+                            RR
                         </div>
 
                         <div class="doctor-info">
@@ -269,17 +381,21 @@
 
 
         <!-- ================= INTERACTIVE DASHBOARD ================= -->
-        <section class="dashboard section" id="dashboard">
+        <section
+            class="dashboard section"
+            id="dashboard"
+            aria-labelledby="dashboard-title"
+        >
 
             <div class="container">
 
                 <div class="section-heading">
 
                     <span class="eyebrow">
-                        Day 12 - Task 1
+                        Day 12 - Task 2
                     </span>
 
-                    <h2>
+                    <h2 id="dashboard-title">
                         Find Your Doctor
                     </h2>
 
@@ -293,7 +409,11 @@
 
 
                 <!-- FILTER PANEL -->
-                <div class="filter-panel dashboard-tools">
+                <div
+                    class="filter-panel dashboard-tools"
+                    role="search"
+                    aria-label="Doctor search and filters"
+                >
 
                     <div class="filter-group dashboard-field">
 
@@ -304,8 +424,11 @@
                         <input
                             type="search"
                             id="doctorSearch"
+                            name="doctorSearch"
                             placeholder="Search by doctor name..."
                             autocomplete="off"
+                            aria-describedby="dashboardStatus"
+                            aria-label="Search doctors by name or specialty"
                         >
 
                     </div>
@@ -317,7 +440,11 @@
                             Specialty
                         </label>
 
-                        <select id="specialtyFilter">
+                        <select
+                            id="specialtyFilter"
+                            name="specialty"
+                            aria-label="Filter doctors by specialty"
+                        >
 
                             <option value="all">
                                 All Specialties
@@ -350,7 +477,11 @@
                             Availability
                         </label>
 
-                        <select id="availabilityFilter">
+                        <select
+                            id="availabilityFilter"
+                            name="availability"
+                            aria-label="Filter doctors by availability"
+                        >
 
                             <option value="all">
                                 All Doctors
@@ -372,12 +503,16 @@
 
 
                 <!-- STORAGE CONTROLS -->
-                <div class="storage-controls">
+                <div
+                    class="storage-controls"
+                    aria-label="Saved state controls"
+                >
 
                     <button
                         type="button"
                         class="secondary-button"
                         id="clearStorageButton"
+                        aria-label="Clear all saved filters, bookmarks and appointment information"
                     >
                         Clear Saved State
                     </button>
@@ -385,8 +520,8 @@
                     <span
                         id="storageStatus"
                         aria-live="polite"
-                    >
-                    </span>
+                        role="status"
+                    ></span>
 
                 </div>
 
@@ -396,6 +531,8 @@
                     class="dashboard-status"
                     id="dashboardStatus"
                     aria-live="polite"
+                    aria-atomic="true"
+                    role="status"
                 >
                     Showing all doctors
                 </div>
@@ -405,19 +542,26 @@
                 <div
                     class="dynamic-doctor-grid"
                     id="doctorList"
-                >
-                </div>
+                    role="region"
+                    aria-label="Available doctors"
+                    aria-live="polite"
+                ></div>
 
 
                 <!-- NO RESULTS -->
                 <div
                     class="no-results"
                     id="noResults"
+                    role="status"
+                    aria-live="polite"
                     hidden
                 >
 
-                    <div class="no-results-icon">
-                        🔍
+                    <div
+                        class="no-results-icon"
+                        aria-hidden="true"
+                    >
+                        ?
                     </div>
 
                     <h3>
@@ -436,7 +580,11 @@
 
 
         <!-- ================= API DOCTORS ================= -->
-        <section class="dashboard section" id="api-doctors">
+        <section
+            class="dashboard section"
+            id="api-doctors"
+            aria-labelledby="api-doctors-title"
+        >
 
             <div class="container">
 
@@ -446,7 +594,7 @@
                         Day 10 - Task 1
                     </span>
 
-                    <h2>
+                    <h2 id="api-doctors-title">
                         Doctors From API
                     </h2>
 
@@ -462,6 +610,8 @@
                     class="dashboard-status"
                     id="apiStatus"
                     aria-live="polite"
+                    aria-atomic="true"
+                    role="status"
                 >
                     Loading doctor data...
                 </div>
@@ -470,10 +620,15 @@
                 <div
                     class="no-results"
                     id="apiLoading"
+                    role="status"
+                    aria-live="polite"
                 >
 
-                    <div class="no-results-icon">
-                        ⏳
+                    <div
+                        class="no-results-icon"
+                        aria-hidden="true"
+                    >
+                        ...
                     </div>
 
                     <h3>
@@ -491,18 +646,24 @@
                 <div
                     class="dynamic-doctor-grid"
                     id="apiDoctorList"
-                >
-                </div>
+                    role="region"
+                    aria-label="Doctors loaded from API"
+                    aria-live="polite"
+                ></div>
 
 
                 <div
                     class="no-results"
                     id="apiError"
+                    role="alert"
                     hidden
                 >
 
-                    <div class="no-results-icon">
-                        ⚠️
+                    <div
+                        class="no-results-icon"
+                        aria-hidden="true"
+                    >
+                        !
                     </div>
 
                     <h3>
@@ -518,6 +679,7 @@
                         type="button"
                         class="primary-button"
                         id="retryApiButton"
+                        aria-label="Retry loading doctors from the API"
                     >
                         Try Again
                     </button>
@@ -528,11 +690,16 @@
                 <div
                     class="no-results"
                     id="apiEmpty"
+                    role="status"
+                    aria-live="polite"
                     hidden
                 >
 
-                    <div class="no-results-icon">
-                        🔍
+                    <div
+                        class="no-results-icon"
+                        aria-hidden="true"
+                    >
+                        ?
                     </div>
 
                     <h3>
@@ -551,7 +718,11 @@
 
 
         <!-- ================= APPOINTMENT ================= -->
-        <section class="appointment section" id="appointment">
+        <section
+            class="appointment section"
+            id="appointment"
+            aria-labelledby="appointment-title"
+        >
 
             <div class="container appointment-content">
 
@@ -561,7 +732,7 @@
                         Easy Booking
                     </span>
 
-                    <h2>
+                    <h2 id="appointment-title">
                         Book Your Appointment
                     </h2>
 
@@ -573,15 +744,15 @@
                     <ul class="appointment-features">
 
                         <li>
-                            ✓ Experienced medical professionals
+                            Experienced medical professionals
                         </li>
 
                         <li>
-                            ✓ Convenient appointment scheduling
+                            Convenient appointment scheduling
                         </li>
 
                         <li>
-                            ✓ Quality patient-focused care
+                            Quality patient-focused care
                         </li>
 
                     </ul>
@@ -593,14 +764,16 @@
                     class="appointment-form"
                     id="appointmentForm"
                     novalidate
+                    aria-labelledby="appointment-title"
                 >
 
                     <div
                         class="form-message"
                         id="formMessage"
-                        aria-live="polite"
-                    >
-                    </div>
+                        aria-live="assertive"
+                        aria-atomic="true"
+                        role="alert"
+                    ></div>
 
 
                     <div class="form-group">
@@ -615,11 +788,15 @@
                             name="name"
                             placeholder="Enter your name"
                             autocomplete="name"
+                            aria-describedby="nameError"
+                            required
                         >
 
                         <small
                             class="field-error"
                             id="nameError"
+                            role="alert"
+                            aria-live="polite"
                         ></small>
 
                     </div>
@@ -637,11 +814,15 @@
                             name="email"
                             placeholder="Enter your email"
                             autocomplete="email"
+                            aria-describedby="emailError"
+                            required
                         >
 
                         <small
                             class="field-error"
                             id="emailError"
+                            role="alert"
+                            aria-live="polite"
                         ></small>
 
                     </div>
@@ -659,11 +840,15 @@
                                 type="date"
                                 id="date"
                                 name="date"
+                                aria-describedby="dateError"
+                                required
                             >
 
                             <small
                                 class="field-error"
                                 id="dateError"
+                                role="alert"
+                                aria-live="polite"
                             ></small>
 
                         </div>
@@ -678,6 +863,8 @@
                             <select
                                 id="department"
                                 name="department"
+                                aria-describedby="departmentError"
+                                required
                             >
 
                                 <option value="">
@@ -705,6 +892,8 @@
                             <small
                                 class="field-error"
                                 id="departmentError"
+                                role="alert"
+                                aria-live="polite"
                             ></small>
 
                         </div>
@@ -715,6 +904,7 @@
                     <button
                         type="submit"
                         class="primary-button form-button"
+                        aria-label="Submit hospital appointment request"
                     >
                         Request Appointment
                     </button>
@@ -727,13 +917,24 @@
 
 
         <!-- ================= ABOUT ================= -->
-        <section class="about section" id="about">
+        <section
+            class="about section"
+            id="about"
+            aria-labelledby="about-title"
+        >
 
             <div class="container about-content">
 
+                <h2 id="about-title" class="visually-hidden">
+                    About CarePlus Hospital
+                </h2>
+
                 <div class="about-card">
 
-                    <span class="about-number">
+                    <span
+                        class="about-number"
+                        aria-hidden="true"
+                    >
                         01
                     </span>
 
@@ -749,7 +950,10 @@
 
                 <div class="about-card">
 
-                    <span class="about-number">
+                    <span
+                        class="about-number"
+                        aria-hidden="true"
+                    >
                         02
                     </span>
 
@@ -765,7 +969,10 @@
 
                 <div class="about-card">
 
-                    <span class="about-number">
+                    <span
+                        class="about-number"
+                        aria-hidden="true"
+                    >
                         03
                     </span>
 
@@ -786,7 +993,10 @@
 
 
     <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
+    <footer
+        class="site-footer"
+        aria-label="Website footer"
+    >
 
         <div class="container footer-content">
 
@@ -795,10 +1005,14 @@
                 <a
                     href="#home"
                     class="logo footer-logo"
+                    aria-label="CarePlus Hospital home"
                 >
 
-                    <span class="logo-icon">
-                        ✚
+                    <span
+                        class="logo-icon"
+                        aria-hidden="true"
+                    >
+                        +
                     </span>
 
                     <span>
@@ -814,7 +1028,10 @@
             </div>
 
 
-            <div class="footer-links">
+            <nav
+                class="footer-links"
+                aria-label="Footer navigation"
+            >
 
                 <a href="#home">Home</a>
                 <a href="#services">Services</a>
@@ -823,7 +1040,7 @@
                 <a href="#api-doctors">API Doctors</a>
                 <a href="#appointment">Appointments</a>
 
-            </div>
+            </nav>
 
         </div>
 
@@ -831,7 +1048,7 @@
         <div class="container copyright">
 
             <p>
-                © 2026 CarePlus Hospital. All rights reserved.
+                &copy; 2026 CarePlus Hospital. All rights reserved.
             </p>
 
         </div>
@@ -844,4 +1061,3 @@
 </body>
 
 </html>
-```
