@@ -1,12 +1,13 @@
 /* =====================================================
    CAREPLUS HOSPITAL
-   DAY 9 - TASK 2 + DAY 10 - TASK 1
-   VANILLA JAVASCRIPT + ASYNCHRONOUS FETCH OPERATIONS
+   DAY 9 - TASK 2
+   DAY 10 - TASK 1
+   VANILLA JAVASCRIPT + FETCH API
    ===================================================== */
 
 
 /* =====================================================
-   DAY 9 - DOCTOR DATA
+   1. STATIC DOCTOR DATA
    ===================================================== */
 
 const doctors = [
@@ -62,7 +63,7 @@ const doctors = [
 
 
 /* =====================================================
-   GET HTML ELEMENTS
+   2. DOM ELEMENTS
    ===================================================== */
 
 const doctorSearch = document.getElementById("doctorSearch");
@@ -89,10 +90,10 @@ const formMessage = document.getElementById("formMessage");
 
 
 /* =====================================================
-   DAY 9 - DISPLAY DOCTORS
+   3. DISPLAY STATIC DOCTORS
    ===================================================== */
 
-function displayDoctors(filteredDoctors) {
+function displayDoctors(list) {
 
     if (!doctorList) {
         return;
@@ -100,7 +101,7 @@ function displayDoctors(filteredDoctors) {
 
     doctorList.innerHTML = "";
 
-    if (filteredDoctors.length === 0) {
+    if (!Array.isArray(list) || list.length === 0) {
 
         if (noResults) {
             noResults.style.display = "block";
@@ -120,16 +121,16 @@ function displayDoctors(filteredDoctors) {
 
     if (dashboardStatus) {
         dashboardStatus.textContent =
-            `${filteredDoctors.length} doctor${filteredDoctors.length > 1 ? "s" : ""} found`;
+            `${list.length} doctor${list.length === 1 ? "" : "s"} found`;
     }
 
-    filteredDoctors.forEach(function (doctor) {
+    list.forEach(function (doctor) {
 
-        const doctorCard = document.createElement("article");
+        const card = document.createElement("article");
 
-        doctorCard.className = "dynamic-doctor-card";
+        card.className = "dynamic-doctor-card";
 
-        doctorCard.innerHTML = `
+        card.innerHTML = `
             <div class="dynamic-doctor-top">
 
                 <div class="dynamic-doctor-avatar">
@@ -150,9 +151,13 @@ function displayDoctors(filteredDoctors) {
 
             <div class="dynamic-doctor-details">
 
-                <span>🎓 ${doctor.experience}</span>
+                <span>
+                    🎓 ${doctor.experience}
+                </span>
 
-                <span>💳 ${doctor.fee}</span>
+                <span>
+                    💳 ${doctor.fee}
+                </span>
 
             </div>
 
@@ -171,13 +176,13 @@ function displayDoctors(filteredDoctors) {
             </div>
         `;
 
-        doctorList.appendChild(doctorCard);
+        doctorList.appendChild(card);
     });
 }
 
 
 /* =====================================================
-   DAY 9 - FILTER DOCTORS
+   4. FILTER STATIC DOCTORS
    ===================================================== */
 
 function filterDoctors() {
@@ -186,34 +191,46 @@ function filterDoctors() {
         ? doctorSearch.value.trim().toLowerCase()
         : "";
 
-    const specialty = specialtyFilter
+    const selectedSpecialty = specialtyFilter
         ? specialtyFilter.value
         : "all";
 
-    const availability = availabilityFilter
+    const selectedAvailability = availabilityFilter
         ? availabilityFilter.value
         : "all";
 
 
     const filteredDoctors = doctors.filter(function (doctor) {
 
+        const name =
+            String(doctor.name || "").toLowerCase();
+
+        const specialty =
+            String(doctor.specialty || "").toLowerCase();
+
+
         const matchesSearch =
-            doctor.name.toLowerCase().includes(searchText) ||
-            doctor.specialty.toLowerCase().includes(searchText);
+            name.includes(searchText) ||
+            specialty.includes(searchText);
+
 
         const matchesSpecialty =
-            specialty === "all" ||
-            doctor.specialty === specialty;
+            selectedSpecialty === "all" ||
+            doctor.specialty === selectedSpecialty;
+
 
         let matchesAvailability = true;
 
-        if (availability === "available") {
-            matchesAvailability = doctor.available === true;
+        if (selectedAvailability === "available") {
+            matchesAvailability =
+                doctor.available === true;
         }
 
-        if (availability === "unavailable") {
-            matchesAvailability = doctor.available === false;
+        if (selectedAvailability === "unavailable") {
+            matchesAvailability =
+                doctor.available === false;
         }
+
 
         return (
             matchesSearch &&
@@ -228,35 +245,24 @@ function filterDoctors() {
 
 
 /* =====================================================
-   DAY 9 - SEARCH EVENTS
+   5. SEARCH & FILTER EVENTS
    ===================================================== */
 
 if (doctorSearch) {
-
-    doctorSearch.addEventListener("input", function () {
-        filterDoctors();
-    });
+    doctorSearch.addEventListener("input", filterDoctors);
 }
-
 
 if (specialtyFilter) {
-
-    specialtyFilter.addEventListener("change", function () {
-        filterDoctors();
-    });
+    specialtyFilter.addEventListener("change", filterDoctors);
 }
 
-
 if (availabilityFilter) {
-
-    availabilityFilter.addEventListener("change", function () {
-        filterDoctors();
-    });
+    availabilityFilter.addEventListener("change", filterDoctors);
 }
 
 
 /* =====================================================
-   FORM VALIDATION HELPERS
+   6. FORM VALIDATION HELPERS
    ===================================================== */
 
 function showError(input, errorElement, message) {
@@ -320,29 +326,38 @@ function clearFormStyles() {
 
 
 /* =====================================================
-   EMAIL VALIDATION
+   7. EMAIL VALIDATION
    ===================================================== */
 
 function isValidEmail(email) {
 
-    const emailPattern =
+    if (!email) {
+        return false;
+    }
+
+    const pattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    return emailPattern.test(email);
+    return pattern.test(email);
 }
 
 
 /* =====================================================
-   DATE VALIDATION
+   8. DATE VALIDATION
    ===================================================== */
 
-function isValidAppointmentDate(dateValue) {
+function isValidAppointmentDate(value) {
 
-    if (!dateValue) {
+    if (!value) {
         return false;
     }
 
-    const selectedDate = new Date(dateValue);
+    const selectedDate =
+        new Date(value + "T00:00:00");
+
+    if (Number.isNaN(selectedDate.getTime())) {
+        return false;
+    }
 
     const today = new Date();
 
@@ -353,7 +368,35 @@ function isValidAppointmentDate(dateValue) {
 
 
 /* =====================================================
-   APPOINTMENT FORM
+   9. SET MINIMUM DATE
+   ===================================================== */
+
+function setMinimumDate() {
+
+    if (!dateInput) {
+        return;
+    }
+
+    const today = new Date();
+
+    const year =
+        today.getFullYear();
+
+    const month =
+        String(today.getMonth() + 1).padStart(2, "0");
+
+    const day =
+        String(today.getDate()).padStart(2, "0");
+
+    dateInput.min =
+        `${year}-${month}-${day}`;
+}
+
+setMinimumDate();
+
+
+/* =====================================================
+   10. APPOINTMENT FORM
    ===================================================== */
 
 if (appointmentForm) {
@@ -363,6 +406,7 @@ if (appointmentForm) {
         event.preventDefault();
 
         clearFormStyles();
+
 
         if (formMessage) {
             formMessage.className = "form-message";
@@ -387,12 +431,12 @@ if (appointmentForm) {
             : "";
 
 
-        let isValid = true;
+        let valid = true;
 
 
-        /* ================= NAME ================= */
+        /* NAME */
 
-        if (name === "") {
+        if (name.length === 0) {
 
             showError(
                 nameInput,
@@ -400,7 +444,7 @@ if (appointmentForm) {
                 "Please enter your name."
             );
 
-            isValid = false;
+            valid = false;
 
         } else if (name.length < 3) {
 
@@ -410,7 +454,7 @@ if (appointmentForm) {
                 "Name must contain at least 3 characters."
             );
 
-            isValid = false;
+            valid = false;
 
         } else {
 
@@ -421,9 +465,9 @@ if (appointmentForm) {
         }
 
 
-        /* ================= EMAIL ================= */
+        /* EMAIL */
 
-        if (email === "") {
+        if (email.length === 0) {
 
             showError(
                 emailInput,
@@ -431,7 +475,7 @@ if (appointmentForm) {
                 "Please enter your email address."
             );
 
-            isValid = false;
+            valid = false;
 
         } else if (!isValidEmail(email)) {
 
@@ -441,7 +485,7 @@ if (appointmentForm) {
                 "Please enter a valid email address."
             );
 
-            isValid = false;
+            valid = false;
 
         } else {
 
@@ -452,9 +496,9 @@ if (appointmentForm) {
         }
 
 
-        /* ================= DATE ================= */
+        /* DATE */
 
-        if (date === "") {
+        if (date.length === 0) {
 
             showError(
                 dateInput,
@@ -462,7 +506,7 @@ if (appointmentForm) {
                 "Please select an appointment date."
             );
 
-            isValid = false;
+            valid = false;
 
         } else if (!isValidAppointmentDate(date)) {
 
@@ -472,7 +516,7 @@ if (appointmentForm) {
                 "Please select today or a future date."
             );
 
-            isValid = false;
+            valid = false;
 
         } else {
 
@@ -483,9 +527,9 @@ if (appointmentForm) {
         }
 
 
-        /* ================= DEPARTMENT ================= */
+        /* DEPARTMENT */
 
-        if (department === "") {
+        if (department.length === 0) {
 
             showError(
                 departmentInput,
@@ -493,7 +537,7 @@ if (appointmentForm) {
                 "Please select a department."
             );
 
-            isValid = false;
+            valid = false;
 
         } else {
 
@@ -504,9 +548,9 @@ if (appointmentForm) {
         }
 
 
-        /* ================= FORM RESULT ================= */
+        /* VALIDATION FAILED */
 
-        if (!isValid) {
+        if (!valid) {
 
             if (formMessage) {
 
@@ -521,7 +565,7 @@ if (appointmentForm) {
         }
 
 
-        /* ================= SUCCESS ================= */
+        /* SUCCESS */
 
         if (formMessage) {
 
@@ -536,19 +580,35 @@ if (appointmentForm) {
         appointmentForm.reset();
 
         clearFormStyles();
+
+
+        /* Restore success message after reset */
+
+        if (formMessage) {
+
+            formMessage.className =
+                "form-message success";
+
+            formMessage.textContent =
+                `Appointment request submitted successfully for ${name}.`;
+        }
+
+
+        setMinimumDate();
     });
 }
 
 
 /* =====================================================
-   REAL-TIME FORM VALIDATION
+   11. REAL-TIME VALIDATION
    ===================================================== */
 
 if (nameInput) {
 
     nameInput.addEventListener("input", function () {
 
-        const value = nameInput.value.trim();
+        const value =
+            nameInput.value.trim();
 
         if (value.length >= 3) {
 
@@ -559,7 +619,9 @@ if (nameInput) {
 
         } else {
 
-            nameInput.classList.remove("input-success");
+            nameInput.classList.remove(
+                "input-success"
+            );
         }
     });
 }
@@ -569,7 +631,8 @@ if (emailInput) {
 
     emailInput.addEventListener("input", function () {
 
-        const value = emailInput.value.trim();
+        const value =
+            emailInput.value.trim();
 
         if (isValidEmail(value)) {
 
@@ -580,7 +643,9 @@ if (emailInput) {
 
         } else {
 
-            emailInput.classList.remove("input-success");
+            emailInput.classList.remove(
+                "input-success"
+            );
         }
     });
 }
@@ -599,7 +664,9 @@ if (dateInput) {
 
         } else {
 
-            dateInput.classList.remove("input-success");
+            dateInput.classList.remove(
+                "input-success"
+            );
         }
     });
 }
@@ -618,53 +685,25 @@ if (departmentInput) {
 
         } else {
 
-            departmentInput.classList.remove("input-success");
+            departmentInput.classList.remove(
+                "input-success"
+            );
         }
     });
 }
 
 
 /* =====================================================
-   SET MINIMUM APPOINTMENT DATE
+   12. DAY 10 - PUBLIC API
    ===================================================== */
 
-if (dateInput) {
-
-    const today = new Date();
-
-    const year = today.getFullYear();
-
-    const month = String(
-        today.getMonth() + 1
-    ).padStart(2, "0");
-
-    const day = String(
-        today.getDate()
-    ).padStart(2, "0");
-
-    const todayString =
-        `${year}-${month}-${day}`;
-
-    dateInput.min = todayString;
-}
+const API_URL =
+    "https://jsonplaceholder.typicode.com/users";
 
 
 /* =====================================================
-   DAY 10 - TASK 1
-   ASYNCHRONOUS FETCH OPERATIONS
+   13. API DOM ELEMENTS
    ===================================================== */
-
-/*
-   Public API:
-   JSONPlaceholder Users API
-
-   The API provides user information.
-   The returned user data is transformed into
-   hospital-style doctor records for display.
-*/
-
-const API_URL = "https://jsonplaceholder.typicode.com/users";
-
 
 const apiDoctorList =
     document.getElementById("apiDoctorList");
@@ -689,7 +728,7 @@ const retryApiButton =
 
 
 /* =====================================================
-   API UI STATE
+   14. API LOADING STATE
    ===================================================== */
 
 function showApiLoading() {
@@ -717,6 +756,10 @@ function showApiLoading() {
 }
 
 
+/* =====================================================
+   15. API ERROR STATE
+   ===================================================== */
+
 function showApiError(message) {
 
     if (apiLoading) {
@@ -731,16 +774,25 @@ function showApiError(message) {
         apiEmpty.hidden = true;
     }
 
+    if (apiDoctorList) {
+        apiDoctorList.innerHTML = "";
+    }
+
     if (apiStatus) {
         apiStatus.textContent =
             "Unable to load doctor data.";
     }
 
     if (apiErrorMessage) {
-        apiErrorMessage.textContent = message;
+        apiErrorMessage.textContent =
+            message;
     }
 }
 
+
+/* =====================================================
+   16. API EMPTY STATE
+   ===================================================== */
 
 function showApiEmpty() {
 
@@ -756,6 +808,10 @@ function showApiEmpty() {
         apiEmpty.hidden = false;
     }
 
+    if (apiDoctorList) {
+        apiDoctorList.innerHTML = "";
+    }
+
     if (apiStatus) {
         apiStatus.textContent =
             "The API returned no doctor records.";
@@ -764,7 +820,7 @@ function showApiEmpty() {
 
 
 /* =====================================================
-   CREATE DOCTOR DATA FROM API USER
+   17. CONVERT API USER
    ===================================================== */
 
 function convertUserToDoctor(user, index) {
@@ -781,38 +837,58 @@ function convertUserToDoctor(user, index) {
         "👩‍⚕️"
     ];
 
-    const specialty =
-        specialties[index % specialties.length];
 
-    const experience =
-        `${5 + index} years experience`;
+    const name =
+        user && typeof user.name === "string"
+            ? user.name
+            : `Hospital Doctor ${index + 1}`;
 
-    const fee =
-        `₹${500 + (index * 50)} Consultation`;
 
-    const available =
-        index % 3 !== 0;
+    const email =
+        user && typeof user.email === "string"
+            ? user.email
+            : "Email not available";
+
+
+    const city =
+        user &&
+        user.address &&
+        typeof user.address.city === "string"
+            ? user.address.city
+            : "City not available";
+
 
     return {
-        name: `Dr. ${user.name}`,
-        specialty: specialty,
-        experience: experience,
-        fee: fee,
-        available: available,
-        avatar: avatars[index % avatars.length],
-        email: user.email,
-        city: user.address
-            ? user.address.city
-            : "Unknown"
+
+        name: `Dr. ${name}`,
+
+        specialty:
+            specialties[index % specialties.length],
+
+        experience:
+            `${5 + index} years experience`,
+
+        fee:
+            `₹${500 + index * 50} Consultation`,
+
+        available:
+            index % 3 !== 0,
+
+        avatar:
+            avatars[index % avatars.length],
+
+        email: email,
+
+        city: city
     };
 }
 
 
 /* =====================================================
-   DISPLAY API DOCTORS
+   18. DISPLAY API DOCTORS
    ===================================================== */
 
-function displayApiDoctors(apiDoctors) {
+function displayApiDoctors(list) {
 
     if (!apiDoctorList) {
         return;
@@ -820,16 +896,25 @@ function displayApiDoctors(apiDoctors) {
 
     apiDoctorList.innerHTML = "";
 
-    apiDoctors.forEach(function (doctor) {
 
-        const doctorCard =
+    if (!Array.isArray(list) || list.length === 0) {
+        showApiEmpty();
+        return;
+    }
+
+
+    list.forEach(function (doctor) {
+
+        const card =
             document.createElement("article");
 
-        doctorCard.className =
+
+        card.className =
             "dynamic-doctor-card";
 
 
-        doctorCard.innerHTML = `
+        card.innerHTML = `
+
             <div class="dynamic-doctor-top">
 
                 <div class="dynamic-doctor-avatar">
@@ -889,7 +974,8 @@ function displayApiDoctors(apiDoctors) {
             </div>
         `;
 
-        apiDoctorList.appendChild(doctorCard);
+
+        apiDoctorList.appendChild(card);
     });
 
 
@@ -908,18 +994,19 @@ function displayApiDoctors(apiDoctors) {
     if (apiStatus) {
 
         apiStatus.textContent =
-            `${apiDoctors.length} doctor records loaded successfully from the API.`;
+            `${list.length} doctor records loaded successfully from the API.`;
     }
 }
 
 
 /* =====================================================
-   FETCH DOCTOR DATA
+   19. FETCH API DATA
    ===================================================== */
 
 async function fetchDoctorsFromApi() {
 
     showApiLoading();
+
 
     try {
 
@@ -927,25 +1014,27 @@ async function fetchDoctorsFromApi() {
             await fetch(API_URL);
 
 
-        /* ================= HTTP ERROR ================= */
-
         if (!response.ok) {
 
             throw new Error(
-                `API request failed with status ${response.status}.`
+                `HTTP Error ${response.status}`
             );
         }
 
-
-        /* ================= JSON RESPONSE ================= */
 
         const data =
             await response.json();
 
 
-        /* ================= EMPTY RESPONSE ================= */
+        if (!Array.isArray(data)) {
 
-        if (!Array.isArray(data) || data.length === 0) {
+            throw new Error(
+                "Invalid API response format."
+            );
+        }
+
+
+        if (data.length === 0) {
 
             showApiEmpty();
 
@@ -953,10 +1042,26 @@ async function fetchDoctorsFromApi() {
         }
 
 
-        /* ================= TRANSFORM API DATA ================= */
+        const validUsers =
+            data.filter(function (user) {
+
+                return (
+                    user !== null &&
+                    typeof user === "object"
+                );
+            });
+
+
+        if (validUsers.length === 0) {
+
+            showApiEmpty();
+
+            return;
+        }
+
 
         const apiDoctors =
-            data.map(function (user, index) {
+            validUsers.map(function (user, index) {
 
                 return convertUserToDoctor(
                     user,
@@ -965,15 +1070,13 @@ async function fetchDoctorsFromApi() {
             });
 
 
-        /* ================= DISPLAY ================= */
-
         displayApiDoctors(apiDoctors);
 
 
     } catch (error) {
 
         console.error(
-            "API Fetch Error:",
+            "CarePlus API Error:",
             error
         );
 
@@ -986,31 +1089,38 @@ async function fetchDoctorsFromApi() {
 
 
 /* =====================================================
-   RETRY API REQUEST
+   20. RETRY BUTTON
    ===================================================== */
 
 if (retryApiButton) {
 
     retryApiButton.addEventListener(
         "click",
-        function () {
-
-            fetchDoctorsFromApi();
-
-        }
+        fetchDoctorsFromApi
     );
 }
 
 
 /* =====================================================
-   INITIAL LOAD
+   21. INITIAL PAGE LOAD
    ===================================================== */
 
-filterDoctors();
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-fetchDoctorsFromApi();
+        filterDoctors();
 
+        fetchDoctorsFromApi();
+
+    }
+);
+
+
+/* =====================================================
+   22. FINAL MESSAGE
+   ===================================================== */
 
 console.log(
-    "CarePlus Hospital - Day 9 Task 2 + Day 10 Task 1 loaded successfully."
+    "CarePlus Hospital JavaScript loaded successfully."
 );
