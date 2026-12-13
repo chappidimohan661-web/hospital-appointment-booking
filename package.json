@@ -1,0 +1,14 @@
+{
+  "name": "hospital-appointment-booking",
+  "version": "1.0.0",
+  "description": "Responsive Hospital Appointment Booking website built with Vite, HTML, CSS and Vanilla JavaScript",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
