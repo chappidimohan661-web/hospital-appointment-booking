@@ -1,12 +1,12 @@
 /* =====================================================
    CAREPLUS HOSPITAL
-   DAY 9 - TASK 2
-   VANILLA JAVASCRIPT INTERACTIVITY
+   DAY 9 - TASK 2 + DAY 10 - TASK 1
+   VANILLA JAVASCRIPT + ASYNCHRONOUS FETCH OPERATIONS
    ===================================================== */
 
 
 /* =====================================================
-   DOCTOR DATA
+   DAY 9 - DOCTOR DATA
    ===================================================== */
 
 const doctors = [
@@ -89,7 +89,7 @@ const formMessage = document.getElementById("formMessage");
 
 
 /* =====================================================
-   DISPLAY DOCTORS
+   DAY 9 - DISPLAY DOCTORS
    ===================================================== */
 
 function displayDoctors(filteredDoctors) {
@@ -177,7 +177,7 @@ function displayDoctors(filteredDoctors) {
 
 
 /* =====================================================
-   FILTER DOCTORS
+   DAY 9 - FILTER DOCTORS
    ===================================================== */
 
 function filterDoctors() {
@@ -228,7 +228,7 @@ function filterDoctors() {
 
 
 /* =====================================================
-   SEARCH EVENT
+   DAY 9 - SEARCH EVENTS
    ===================================================== */
 
 if (doctorSearch) {
@@ -239,10 +239,6 @@ if (doctorSearch) {
 }
 
 
-/* =====================================================
-   SPECIALTY FILTER EVENT
-   ===================================================== */
-
 if (specialtyFilter) {
 
     specialtyFilter.addEventListener("change", function () {
@@ -250,10 +246,6 @@ if (specialtyFilter) {
     });
 }
 
-
-/* =====================================================
-   AVAILABILITY FILTER EVENT
-   ===================================================== */
 
 if (availabilityFilter) {
 
@@ -512,9 +504,7 @@ if (appointmentForm) {
         }
 
 
-        /* =================================================
-           FORM RESULT
-           ================================================= */
+        /* ================= FORM RESULT ================= */
 
         if (!isValid) {
 
@@ -635,7 +625,7 @@ if (departmentInput) {
 
 
 /* =====================================================
-   SET MINIMUM DATE
+   SET MINIMUM APPOINTMENT DATE
    ===================================================== */
 
 if (dateInput) {
@@ -660,11 +650,367 @@ if (dateInput) {
 
 
 /* =====================================================
+   DAY 10 - TASK 1
+   ASYNCHRONOUS FETCH OPERATIONS
+   ===================================================== */
+
+/*
+   Public API:
+   JSONPlaceholder Users API
+
+   The API provides user information.
+   The returned user data is transformed into
+   hospital-style doctor records for display.
+*/
+
+const API_URL = "https://jsonplaceholder.typicode.com/users";
+
+
+const apiDoctorList =
+    document.getElementById("apiDoctorList");
+
+const apiStatus =
+    document.getElementById("apiStatus");
+
+const apiLoading =
+    document.getElementById("apiLoading");
+
+const apiError =
+    document.getElementById("apiError");
+
+const apiErrorMessage =
+    document.getElementById("apiErrorMessage");
+
+const apiEmpty =
+    document.getElementById("apiEmpty");
+
+const retryApiButton =
+    document.getElementById("retryApiButton");
+
+
+/* =====================================================
+   API UI STATE
+   ===================================================== */
+
+function showApiLoading() {
+
+    if (apiLoading) {
+        apiLoading.hidden = false;
+    }
+
+    if (apiError) {
+        apiError.hidden = true;
+    }
+
+    if (apiEmpty) {
+        apiEmpty.hidden = true;
+    }
+
+    if (apiDoctorList) {
+        apiDoctorList.innerHTML = "";
+    }
+
+    if (apiStatus) {
+        apiStatus.textContent =
+            "Loading doctor data from public API...";
+    }
+}
+
+
+function showApiError(message) {
+
+    if (apiLoading) {
+        apiLoading.hidden = true;
+    }
+
+    if (apiError) {
+        apiError.hidden = false;
+    }
+
+    if (apiEmpty) {
+        apiEmpty.hidden = true;
+    }
+
+    if (apiStatus) {
+        apiStatus.textContent =
+            "Unable to load doctor data.";
+    }
+
+    if (apiErrorMessage) {
+        apiErrorMessage.textContent = message;
+    }
+}
+
+
+function showApiEmpty() {
+
+    if (apiLoading) {
+        apiLoading.hidden = true;
+    }
+
+    if (apiError) {
+        apiError.hidden = true;
+    }
+
+    if (apiEmpty) {
+        apiEmpty.hidden = false;
+    }
+
+    if (apiStatus) {
+        apiStatus.textContent =
+            "The API returned no doctor records.";
+    }
+}
+
+
+/* =====================================================
+   CREATE DOCTOR DATA FROM API USER
+   ===================================================== */
+
+function convertUserToDoctor(user, index) {
+
+    const specialties = [
+        "Cardiologist",
+        "Neurologist",
+        "General Physician",
+        "Pediatrician"
+    ];
+
+    const avatars = [
+        "👨‍⚕️",
+        "👩‍⚕️"
+    ];
+
+    const specialty =
+        specialties[index % specialties.length];
+
+    const experience =
+        `${5 + index} years experience`;
+
+    const fee =
+        `₹${500 + (index * 50)} Consultation`;
+
+    const available =
+        index % 3 !== 0;
+
+    return {
+        name: `Dr. ${user.name}`,
+        specialty: specialty,
+        experience: experience,
+        fee: fee,
+        available: available,
+        avatar: avatars[index % avatars.length],
+        email: user.email,
+        city: user.address
+            ? user.address.city
+            : "Unknown"
+    };
+}
+
+
+/* =====================================================
+   DISPLAY API DOCTORS
+   ===================================================== */
+
+function displayApiDoctors(apiDoctors) {
+
+    if (!apiDoctorList) {
+        return;
+    }
+
+    apiDoctorList.innerHTML = "";
+
+    apiDoctors.forEach(function (doctor) {
+
+        const doctorCard =
+            document.createElement("article");
+
+        doctorCard.className =
+            "dynamic-doctor-card";
+
+
+        doctorCard.innerHTML = `
+            <div class="dynamic-doctor-top">
+
+                <div class="dynamic-doctor-avatar">
+                    ${doctor.avatar}
+                </div>
+
+                <div>
+
+                    <h3 class="dynamic-doctor-name">
+                        ${doctor.name}
+                    </h3>
+
+                    <p class="dynamic-doctor-specialty">
+                        ${doctor.specialty}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dynamic-doctor-details">
+
+                <span>
+                    🎓 ${doctor.experience}
+                </span>
+
+                <span>
+                    💳 ${doctor.fee}
+                </span>
+
+                <span>
+                    📧 ${doctor.email}
+                </span>
+
+                <span>
+                    📍 ${doctor.city}
+                </span>
+
+            </div>
+
+
+            <div class="doctor-availability ${
+                doctor.available
+                    ? "available"
+                    : "unavailable"
+            }">
+
+                <span class="availability-indicator"></span>
+
+                ${
+                    doctor.available
+                        ? "Available for Appointment"
+                        : "Currently Unavailable"
+                }
+
+            </div>
+        `;
+
+        apiDoctorList.appendChild(doctorCard);
+    });
+
+
+    if (apiLoading) {
+        apiLoading.hidden = true;
+    }
+
+    if (apiError) {
+        apiError.hidden = true;
+    }
+
+    if (apiEmpty) {
+        apiEmpty.hidden = true;
+    }
+
+    if (apiStatus) {
+
+        apiStatus.textContent =
+            `${apiDoctors.length} doctor records loaded successfully from the API.`;
+    }
+}
+
+
+/* =====================================================
+   FETCH DOCTOR DATA
+   ===================================================== */
+
+async function fetchDoctorsFromApi() {
+
+    showApiLoading();
+
+    try {
+
+        const response =
+            await fetch(API_URL);
+
+
+        /* ================= HTTP ERROR ================= */
+
+        if (!response.ok) {
+
+            throw new Error(
+                `API request failed with status ${response.status}.`
+            );
+        }
+
+
+        /* ================= JSON RESPONSE ================= */
+
+        const data =
+            await response.json();
+
+
+        /* ================= EMPTY RESPONSE ================= */
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+            showApiEmpty();
+
+            return;
+        }
+
+
+        /* ================= TRANSFORM API DATA ================= */
+
+        const apiDoctors =
+            data.map(function (user, index) {
+
+                return convertUserToDoctor(
+                    user,
+                    index
+                );
+            });
+
+
+        /* ================= DISPLAY ================= */
+
+        displayApiDoctors(apiDoctors);
+
+
+    } catch (error) {
+
+        console.error(
+            "API Fetch Error:",
+            error
+        );
+
+
+        showApiError(
+            "Could not retrieve doctor information. Please check your internet connection and try again."
+        );
+    }
+}
+
+
+/* =====================================================
+   RETRY API REQUEST
+   ===================================================== */
+
+if (retryApiButton) {
+
+    retryApiButton.addEventListener(
+        "click",
+        function () {
+
+            fetchDoctorsFromApi();
+
+        }
+    );
+}
+
+
+/* =====================================================
    INITIAL LOAD
    ===================================================== */
 
 filterDoctors();
 
+fetchDoctorsFromApi();
+
+
 console.log(
-    "CarePlus Hospital - Day 9 Task 2 loaded successfully."
+    "CarePlus Hospital - Day 9 Task 2 + Day 10 Task 1 loaded successfully."
 );

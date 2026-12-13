@@ -7,7 +7,7 @@
 
     <meta
         name="description"
-        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering and appointment booking."
+        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering, appointment booking and asynchronous API data."
     >
 
     <title>CarePlus Hospital | Appointment Booking</title>
@@ -32,6 +32,7 @@
                 <a href="#services">Services</a>
                 <a href="#doctors">Doctors</a>
                 <a href="#dashboard">Find Doctor</a>
+                <a href="#api-doctors">API Doctors</a>
                 <a href="#about">About</a>
             </nav>
 
@@ -153,7 +154,6 @@
                         </p>
                     </article>
 
-
                     <article class="service-card">
                         <div class="service-icon">❤️</div>
 
@@ -165,7 +165,6 @@
                         </p>
                     </article>
 
-
                     <article class="service-card">
                         <div class="service-icon">🧠</div>
 
@@ -176,7 +175,6 @@
                             and brain health.
                         </p>
                     </article>
-
 
                     <article class="service-card">
                         <div class="service-icon">👶</div>
@@ -236,7 +234,6 @@
 
                     </article>
 
-
                     <article class="doctor-card">
 
                         <div class="doctor-avatar">
@@ -256,7 +253,6 @@
                         </div>
 
                     </article>
-
 
                     <article class="doctor-card">
 
@@ -309,9 +305,9 @@
 
 
                 <!-- FILTER PANEL -->
-                <div class="filter-panel">
+                <div class="filter-panel dashboard-tools">
 
-                    <div class="filter-group">
+                    <div class="filter-group dashboard-field">
 
                         <label for="doctorSearch">
                             Search Doctor
@@ -327,7 +323,7 @@
                     </div>
 
 
-                    <div class="filter-group">
+                    <div class="filter-group dashboard-field">
 
                         <label for="specialtyFilter">
                             Specialty
@@ -360,7 +356,7 @@
                     </div>
 
 
-                    <div class="filter-group">
+                    <div class="filter-group dashboard-field">
 
                         <label for="availabilityFilter">
                             Availability
@@ -424,6 +420,123 @@
                         Try changing your search or filter options.
                     </p>
 
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DAY 10 - TASK 1
+             ASYNCHRONOUS FETCH OPERATIONS
+             ================================================= -->
+        <section class="dashboard section" id="api-doctors">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Day 10 - Task 1
+                    </span>
+
+                    <h2>
+                        Doctors From API
+                    </h2>
+
+                    <p>
+                        Doctor information is loaded asynchronously
+                        from a public API using JavaScript fetch().
+                    </p>
+
+                </div>
+
+
+                <!-- API STATUS -->
+                <div
+                    class="dashboard-status"
+                    id="apiStatus"
+                    aria-live="polite"
+                >
+                    Loading doctor data...
+                </div>
+
+
+                <!-- API LOADING -->
+                <div
+                    class="no-results"
+                    id="apiLoading"
+                >
+                    <div class="no-results-icon">
+                        ⏳
+                    </div>
+
+                    <h3>
+                        Loading Doctors
+                    </h3>
+
+                    <p>
+                        Please wait while doctor information is
+                        retrieved from the API.
+                    </p>
+                </div>
+
+
+                <!-- API DOCTORS -->
+                <div
+                    class="dynamic-doctor-grid"
+                    id="apiDoctorList"
+                >
+                </div>
+
+
+                <!-- API ERROR -->
+                <div
+                    class="no-results"
+                    id="apiError"
+                    hidden
+                >
+                    <div class="no-results-icon">
+                        ⚠️
+                    </div>
+
+                    <h3>
+                        Unable to Load Doctors
+                    </h3>
+
+                    <p id="apiErrorMessage">
+                        Something went wrong while loading
+                        doctor information.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="retryApiButton"
+                    >
+                        Try Again
+                    </button>
+                </div>
+
+
+                <!-- API EMPTY RESPONSE -->
+                <div
+                    class="no-results"
+                    id="apiEmpty"
+                    hidden
+                >
+                    <div class="no-results-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        No Doctor Data Available
+                    </h3>
+
+                    <p>
+                        The API returned no doctor records.
+                    </p>
                 </div>
 
             </div>
@@ -724,6 +837,10 @@
                     Find Doctor
                 </a>
 
+                <a href="#api-doctors">
+                    API Doctors
+                </a>
+
                 <a href="#appointment">
                     Appointments
                 </a>
@@ -749,11 +866,3 @@
 </body>
 
 </html>
-```
-
-### Ippudu
-
-1. `Ctrl + S`
-2. **`style.css` current full code ikkada paste cheyyi.**
-
-Daanini kuda **motham replace chesi**, Task 1 design + Task 2 dashboard + mobile responsive CSS anni kalipi complete `style.css` ista.
