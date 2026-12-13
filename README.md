@@ -1,77 +1,127 @@
 # 🏥 Hospital Appointment Booking
 
-A responsive and interactive **Hospital Appointment Booking** website built using **HTML5, CSS3, and Vanilla JavaScript**.
+A responsive and interactive **Hospital Appointment Booking** website built using **HTML5, CSS3, Vanilla JavaScript, and Fetch API**.
 
-## 📌 Day 9 - Task 1 & Task 2
+## 📌 Day 10 - Task 1
 
-This project focuses on **Semantic Layouts, Styling, and Interactivity with Vanilla JavaScript** for a hospital appointment booking website.
+### Asynchronous Fetch Operations
+
+This task extends the Hospital Appointment Booking website by integrating a **public external API** to dynamically retrieve and display doctor information.
+
+The project demonstrates asynchronous JavaScript using **Fetch API, async/await, dynamic DOM rendering, loading states, error handling, search, and filtering**.
 
 ---
 
 ## ✨ Features
 
-### 🏗️ Task 1 - Semantic Layouts & Styling
+### ⚡ Asynchronous Fetch Operations
 
-- Semantic HTML5 structure
-- Responsive navigation
-- Hospital hero section
-- Healthcare services section
-- Doctors and specialists section
-- Appointment booking form
-- About section
-- Responsive footer
-- Flexbox layouts
-- CSS Grid layouts
-- Responsive design
-- Clean typography and spacing
-- Hover effects and visual styling
+- Fetch doctor data from a public API
+- Asynchronous data retrieval using `async/await`
+- Dynamic doctor card generation
+- Loading state while fetching data
+- Error handling for failed API requests
+- Retry option when API request fails
+- Empty response handling
+- Invalid response handling
+- Dynamic status messages
 
-### ⚡ Task 2 - Vanilla JavaScript Interactivity
+### 🔎 Search & Filtering
 
-- Doctor search functionality
-- Search doctors by name or specialty
+- Search doctors by name
+- Search doctors by specialty
+- Real-time search functionality
 - Specialty filtering
 - Availability filtering
-- Dynamic doctor cards
-- Real-time filtering
+- Combined search and filter operations
 - No-results message
-- Appointment form validation
-- Name validation
-- Email validation
-- Appointment date validation
-- Department validation
-- Error messages
-- Success messages
-- Real-time form feedback
-- Edge-case handling
+
+### 🩺 Dynamic Doctor Information
+
+Each dynamically generated doctor card displays:
+
+- Doctor name
+- Medical specialty
+- Experience
+- Consultation fee
+- Email
+- City
+- Availability status
 
 ---
 
-## 🩺 Interactive Doctor Dashboard
+## 🔄 API Data Flow
 
-The doctor dashboard allows users to:
-
-- Search for doctors
-- Filter doctors by specialty
-- Filter doctors by availability
-- View dynamically generated doctor information
-- Combine search and filters
-- Handle cases where no matching doctors are found
+```text
+User Opens Website
+        ↓
+Fetch Doctor Data
+        ↓
+Show Loading State
+        ↓
+API Response Received
+        ↓
+Validate Response
+        ↓
+Create Doctor Cards
+        ↓
+Display Data
+        ↓
+Search / Filter Doctors
+```
 
 ---
 
-## 📋 Appointment Form Validation
+## ⚠️ Error Handling
 
-The appointment form validates:
+The application handles different API situations:
 
-- Patient name
-- Email address
-- Appointment date
-- Department selection
+- Network failure
+- API request failure
+- Invalid API response
+- Empty doctor data
+- Unexpected data format
 
-Invalid inputs display appropriate error messages.
+When the API request fails, the application displays an error message and provides a **Try Again** option.
 
-Valid submissions display a success message.
+---
+
+## 🔍 Search & Filter Flow
+
+```text
+Doctor Data
+     ↓
+Search by Name/Specialty
+     ↓
+Apply Specialty Filter
+     ↓
+Apply Availability Filter
+     ↓
+Matching Doctors
+     ↓
+Display Doctor Cards
+```
+
+If no doctor matches the selected search or filters, a **No Results** message is displayed.
+
+---
+
+## 🧪 Testing
+
+The following cases were tested:
+
+- API data loading
+- Loading state display
+- Successful API response
+- Doctor card rendering
+- Doctor search
+- Specialty filtering
+- Availability filtering
+- Combined filtering
+- No matching results
+- API error handling
+- Retry functionality
+- Responsive layout
 
 ---
 
@@ -80,11 +130,14 @@ Valid submissions display a success message.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+- Fetch API
+- Async/Await
+- DOM Manipulation
 - Flexbox
 - CSS Grid
 - Vite
 
-No external JavaScript libraries were used for Task 2.
+No external JavaScript libraries were used.
 
 ---
 
@@ -97,7 +150,7 @@ The website is designed to work across:
 - Tablet
 - Mobile devices
 
-CSS media queries are used to adapt the layout for different screen sizes.
+CSS media queries are used to provide a responsive layout for different screen sizes.
 
 ---
 
@@ -110,3 +163,28 @@ hospital-appointment-booking/
 ├── style.css
 ├── script.js
 └── README.md
+```
+
+---
+
+## 🎯 Task Objective
+
+The main objective of Day 10 Task 1 is to understand and implement:
+
+- Asynchronous JavaScript
+- Fetch API
+- API integration
+- Dynamic DOM rendering
+- Loading states
+- Error handling
+- Search and filtering
+- Edge-case handling
+- Responsive user interface
+
+---
+
+## 👨‍💻 Project
+
+**Hospital Appointment Booking**
+
+Built as part of the **Day 10 - Task 1: Asynchronous Fetch Operations** assignment.
