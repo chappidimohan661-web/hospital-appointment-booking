@@ -2,137 +2,349 @@
 
 A responsive and interactive **Hospital Appointment Booking** website built using **HTML5, CSS3, Vanilla JavaScript, Fetch API, and Vite**.
 
-## 📌 Day 11 - Task 1
+## 📌 Day 11 - Task 2
 
-### Vite Configuration Environments
+### Mobile Breakpoint Layouts
 
-This task focuses on configuring the Hospital Appointment Booking project using **Vite** with separate development and production environments.
+This task focuses on improving the Hospital Appointment Booking website for different screen sizes using **responsive CSS breakpoints, flexible layouts, mobile adaptations, and touch-friendly interactions**.
 
-The project demonstrates **Vite configuration, environment variables, absolute import aliases, development and production servers, production build optimization, asset processing, API timeout handling, and security-focused configuration**.
+The project demonstrates responsive design techniques for **desktop, tablet, and mobile devices**, while maintaining usability, accessibility, and a consistent visual experience.
 
 ---
 
 ## ✨ Features
 
-### ⚙️ Vite Configuration
+### 📱 Responsive Breakpoint Layouts
 
-- Vite development server configuration
-- Production preview server configuration
-- Separate development and production environments
-- Custom development port
-- Custom preview port
-- Strict port configuration
-- Automatic browser opening in development
+The website adapts to different screen sizes using CSS media queries.
 
-### 🌍 Environment Variables
+Supported layouts include:
 
-The project uses environment-specific configuration files:
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+- Small mobile devices
 
-- `.env.development`
-- `.env.production`
+Responsive adjustments are applied to:
 
-Environment variables include:
-
-- Application name
-- Application environment
-- API timeout value
-
-Example:
-
-```env
-VITE_APP_NAME=Hospital Appointment Booking
-VITE_APP_ENV=development
-VITE_API_TIMEOUT=10000
-```
+- Header and navigation
+- Hero section
+- Service cards
+- Doctor cards
+- Doctor dashboard
+- Search and filter controls
+- Appointment form
+- Footer
+- Toast notifications
 
 ---
 
-## 📦 Absolute Import Aliases
+## 📐 Breakpoint Strategy
 
-Vite aliases are configured for cleaner and easier imports.
-
-Available aliases:
+The project uses multiple responsive breakpoints:
 
 ```text
-@           → Project root
-@components → components directory
-@assets     → assets directory
+Desktop
+   ↓
+1050px
+   ↓
+950px
+   ↓
+700px
+   ↓
+450px
+   ↓
+Small Mobile
 ```
 
-This helps avoid long relative import paths and keeps the project structure cleaner.
+Each breakpoint adjusts the layout according to available screen space.
+
+### 1050px Breakpoint
+
+- Adjusts navigation spacing
+- Changes dynamic doctor cards to a two-column layout
+
+### 950px Breakpoint
+
+- Changes hero layout to a single column
+- Converts services into two columns
+- Changes doctor layout
+- Adjusts dashboard controls
+- Converts appointment content to a single column
+- Adjusts about section
+
+### 700px Breakpoint
+
+- Reduces section spacing
+- Makes header responsive
+- Moves navigation to a separate row
+- Converts services to one column
+- Converts dashboard controls to one column
+- Converts dynamic doctor cards to one column
+- Adjusts appointment form
+- Changes footer layout
+
+### 450px Breakpoint
+
+- Reduces container width
+- Enables horizontal navigation scrolling
+- Hides the header appointment button
+- Reduces hero heading size
+- Makes hero buttons full width
+- Changes doctor cards to vertical layout
+- Adjusts avatar sizes
+- Changes footer links to vertical layout
+- Optimizes toast notifications for small screens
 
 ---
 
-## 🚀 Development Environment
+## 👆 Touch-Friendly Interactions
 
-The development environment is configured for easy local development.
+The interface is optimized for touch devices.
 
-Run:
+Touch-friendly improvements include:
 
-```bash
-npm run dev
-```
+- Comfortable button sizes
+- Flexible form controls
+- Responsive cards
+- Full-width mobile buttons
+- Scrollable navigation on small screens
+- Proper spacing between interactive elements
+- Focus-visible states for keyboard accessibility
 
-The Vite development server runs on:
+Hover effects are also adapted so the interface remains usable on devices where hover interaction is limited.
+
+---
+
+## 🧩 Responsive Component Behavior
+
+### Header
+
+Desktop:
 
 ```text
-http://localhost:5173
+Logo | Navigation | Appointment Button
 ```
 
----
-
-## 🏗️ Production Build
-
-The project is configured to generate an optimized production build.
-
-Run:
-
-```bash
-npm run build
-```
-
-The production files are generated inside:
+Mobile:
 
 ```text
-dist/
+Logo | Appointment Button
+
+Navigation
 ```
 
-Production optimization includes:
-
-- JavaScript minification
-- CSS minification
-- Optimized asset processing
-- Clean production output
-- Disabled source maps
-- Automatic cleanup of the previous build
+On very small screens, the navigation becomes horizontally scrollable.
 
 ---
 
-## 👀 Production Preview
+### Hero Section
 
-The production build can be tested locally using:
-
-```bash
-npm run preview
-```
-
-The preview server runs on:
+Desktop:
 
 ```text
-http://localhost:4173
+Hero Content | Hero Card
 ```
 
-This allows the production build to be tested before deployment.
+Tablet/Mobile:
+
+```text
+Hero Content
+      ↓
+Hero Card
+```
 
 ---
 
-## 🔐 Security & Configuration Checks
+### Services
 
-The project includes basic security-focused configuration practices.
+Desktop:
 
-### `.gitignore`
+```text
+[Card] [Card] [Card] [Card]
+```
 
-The following files and folders are excluded from Git:
+Tablet:
+
+```text
+[Card] [Card]
+[Card] [Card]
+```
+
+Mobile:
+
+```text
+[Card]
+[Card]
+[Card]
+[Card]
+```
+
+---
+
+### Doctor Dashboard
+
+Desktop:
+
+```text
+[ Search ] [ Specialty ] [ Availability ]
+
+[ Doctor ] [ Doctor ] [ Doctor ]
+```
+
+Tablet:
+
+```text
+[ Search ]
+[ Specialty ] [ Availability ]
+
+[ Doctor ] [ Doctor ]
+```
+
+Mobile:
+
+```text
+[ Search ]
+[ Specialty ]
+[ Availability ]
+
+[ Doctor ]
+[ Doctor ]
+[ Doctor ]
+```
+
+---
+
+## 🩺 Doctor Cards
+
+Doctor cards automatically adjust according to screen size.
+
+Desktop:
+
+- Multi-column grid
+- Horizontal doctor information
+
+Mobile:
+
+- Single-column layout
+- Better spacing
+- Smaller avatars
+- Vertical doctor information
+
+---
+
+## 📝 Appointment Form
+
+The appointment form is responsive and adapts to smaller screens.
+
+Desktop:
+
+```text
+Patient Details | Appointment Form
+```
+
+Mobile:
+
+```text
+Patient Details
+
+Appointment Form
+```
+
+Form controls use:
+
+- Full available width
+- Touch-friendly spacing
+- Responsive grid
+- Visible focus states
+- Input validation feedback
+
+---
+
+## 🎨 CSS Micro-Interactions
+
+The responsive layout works together with the existing aesthetic CSS effects.
+
+Implemented effects include:
+
+- Smooth transitions
+- Button hover effects
+- Card hover effects
+- Focus animations
+- Doctor avatar animations
+- Loading animations
+- Toast notifications
+- Form focus effects
+- Error animations
+- Success states
+- Reduced-motion support
+
+These effects are kept subtle so they do not affect usability on smaller devices.
+
+---
+
+## ♿ Accessibility
+
+Accessibility considerations include:
+
+- Visible `:focus-visible` outlines
+- Proper form labels
+- Sufficient color contrast
+- Keyboard-friendly controls
+- Responsive text sizing
+- Reduced-motion support
+- Clear validation messages
+- Touch-friendly interactive elements
+
+The project was also checked using browser developer tools and Lighthouse.
+
+---
+
+## 🔎 Search & Filtering
+
+The doctor dashboard supports:
+
+- Search by doctor name
+- Search by specialty
+- Real-time search
+- Specialty filtering
+- Availability filtering
+- Combined search and filtering
+- No-results handling
+
+The controls automatically resize and rearrange on smaller screens.
+
+---
+
+## ⚠️ Error Handling
+
+The application handles:
+
+- Network errors
+- API request failures
+- API timeout
+- Invalid API responses
+- Empty API responses
+- Unexpected data formats
+- No matching search results
+- Form validation errors
+
+Appropriate messages are displayed to users when an error occurs.
+
+---
+
+## 🔐 Security Checks
+
+Basic security-focused checks were performed during development.
+
+The project avoids storing sensitive credentials in client-side code.
+
+Vite environment variables are handled carefully:
+
+> Variables beginning with `VITE_` are exposed to the client-side application. API secrets, passwords, private keys, and other sensitive credentials must never be stored in `VITE_*` variables.
+
+The project also uses `.gitignore` for generated and local files such as:
 
 ```text
 node_modules/
@@ -145,129 +357,84 @@ dist/
 *.log
 ```
 
-This prevents unnecessary dependencies, build files, cache files, editor settings, and local environment files from being committed.
-
-> **Note:** Vite variables beginning with `VITE_` are exposed to the client-side application. Sensitive information such as API secrets or passwords should never be stored in `VITE_*` variables.
-
----
-
-## ⏱️ API Timeout Handling
-
-The application includes API timeout handling using `AbortController`.
-
-If the external API does not respond within the configured timeout period:
-
-```text
-API Request
-     ↓
-Wait for Response
-     ↓
-Timeout Reached
-     ↓
-Abort Request
-     ↓
-Display Error Message
-```
-
-This prevents the application from waiting indefinitely for an API response.
-
----
-
-## 🔎 Search & Filtering
-
-The application supports:
-
-- Search doctors by name
-- Search doctors by specialty
-- Real-time search
-- Specialty filtering
-- Availability filtering
-- Combined search and filter operations
-- No-results handling
-
----
-
-## 🩺 Dynamic Doctor Information
-
-Doctor information is dynamically processed and displayed using JavaScript.
-
-Each doctor card can display:
-
-- Doctor name
-- Medical specialty
-- Experience
-- Consultation fee
-- Email
-- City
-- Availability status
-
----
-
-## 🔄 Application Data Flow
-
-```text
-User Opens Website
-        ↓
-Load Vite Environment
-        ↓
-Read Environment Variables
-        ↓
-Fetch Doctor Data
-        ↓
-Show Loading State
-        ↓
-Validate API Response
-        ↓
-Create Doctor Cards
-        ↓
-Display Doctor Data
-        ↓
-Search / Filter Doctors
-        ↓
-Handle Errors / Empty Results
-```
-
----
-
-## ⚠️ Error Handling
-
-The application handles different failure conditions:
-
-- Network failure
-- API request failure
-- API timeout
-- Invalid API response
-- Empty response
-- Unexpected data format
-- No matching search results
-
-When an API request fails, an appropriate error message is displayed and the user can retry the request.
-
 ---
 
 ## 🧪 Testing
 
-The following areas were tested:
+The following responsive test cases were performed:
 
-### Development Testing
+### Desktop Testing
 
-- Vite development server
-- Environment variables
-- Doctor data loading
-- Search functionality
-- Filtering functionality
+- Header layout
+- Hero section
+- Service cards
+- Doctor cards
+- Dashboard
+- Appointment form
+- Footer
+
+### Tablet Testing
+
+- Two-column layouts
+- Responsive dashboard
+- Hero stacking
+- Appointment section
+- Navigation spacing
+
+### Mobile Testing
+
+- 320px screen width
+- 375px screen width
+- 400px screen width
+- Single-column cards
+- Mobile navigation
+- Full-width buttons
+- Responsive forms
+- Toast positioning
+
+### Functional Testing
+
+- Doctor search
+- Specialty filtering
+- Availability filtering
+- Form validation
+- API data loading
+- Loading state
 - Error handling
 - API timeout handling
-- Responsive layout
+- No-results handling
 
-### Production Testing
+### Accessibility Testing
 
-- Production build using `npm run build`
-- Optimized files generated in `dist/`
-- Production preview using `npm run preview`
-- Browser testing of the production build
+- Keyboard focus
+- Focus-visible states
+- Color contrast
+- Reduced-motion preference
+- Touch-friendly controls
 
-The production build completed successfully.
+---
+
+## 📱 Responsive Testing Flow
+
+```text
+Desktop
+   ↓
+Resize Browser
+   ↓
+Tablet Breakpoint
+   ↓
+Resize Browser
+   ↓
+Mobile Breakpoint
+   ↓
+Check Layout
+   ↓
+Check Interactions
+   ↓
+Check Forms
+   ↓
+Check Accessibility
+```
 
 ---
 
@@ -282,6 +449,7 @@ The production build completed successfully.
 - DOM Manipulation
 - Flexbox
 - CSS Grid
+- CSS Media Queries
 - Vite
 - npm
 - Environment Variables
@@ -313,19 +481,20 @@ hospital-appointment-booking/
 
 ## 🎯 Task Objectives
 
-The main objectives of Day 11 Task 1 are:
+The main objectives of Day 11 Task 2 are:
 
-- Understand Vite configuration
-- Configure development and production environments
-- Use environment variables
-- Configure absolute import aliases
-- Configure development and preview servers
-- Optimize production builds
-- Configure CSS and asset processing
-- Implement API timeout handling
-- Apply basic security practices
-- Test development and production environments
-- Document the complete configuration
+- Implement responsive breakpoint layouts
+- Improve mobile usability
+- Adapt desktop layouts for tablets
+- Optimize layouts for mobile devices
+- Create touch-friendly interactions
+- Maintain responsive navigation
+- Optimize forms for small screens
+- Maintain accessibility across screen sizes
+- Handle reduced-motion preferences
+- Test responsive layouts
+- Check security-related configuration
+- Document responsive design decisions
 
 ---
 
@@ -359,11 +528,11 @@ npm run preview
 
 ## 📌 Conclusion
 
-The Hospital Appointment Booking project was successfully configured with **Vite development and production environments**.
+The Hospital Appointment Booking project was successfully enhanced with **responsive breakpoint layouts and mobile-friendly interactions**.
 
-The task demonstrates practical usage of **environment variables, Vite aliases, build optimization, asset processing, development and preview servers, API timeout handling, and security-focused configuration**.
+The project now adapts its navigation, cards, forms, dashboard, hero section, services, and footer according to different screen sizes.
 
-The application was tested in both development and production environments, and the production build completed successfully.
+The responsive implementation improves **mobile usability, touch interaction, accessibility, and overall user experience** while maintaining the existing hospital appointment booking functionality.
 
 ---
 
@@ -371,4 +540,4 @@ The application was tested in both development and production environments, and 
 
 **Hospital Appointment Booking**
 
-Built as part of the **Day 11 - Task 1: Vite Configuration Environments** assignment.
+Built as part of the **Day 11 - Task 2: Mobile Breakpoint Layouts** assignment.
