@@ -1865,3 +1865,75 @@ select {
         scroll-behavior: auto !important;
     }
 }
+/* =====================================================
+   DAY 12 - TASK 1
+   STATE PERSISTENCE UI
+   ===================================================== */
+
+.storage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.storage-controls .secondary-button {
+    cursor: pointer;
+}
+
+#storageStatus {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.bookmark-button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d7e2ec;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17324d;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.bookmark-button:hover {
+    transform: translateY(-2px);
+    border-color: #1d7ed0;
+}
+
+.bookmark-button:focus-visible {
+    outline: 3px solid rgba(29, 126, 208, 0.3);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+
+    .storage-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .storage-controls .secondary-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    #storageStatus {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bookmark-button {
+        transition: none;
+    }
+}

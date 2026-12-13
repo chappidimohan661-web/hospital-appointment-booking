@@ -2,8 +2,9 @@
    CAREPLUS HOSPITAL
    DAY 9 - TASK 2
    DAY 10 - TASK 1
-   DAY 11 - TASK 1
-   VANILLA JAVASCRIPT + FETCH API + VITE ENVIRONMENT
+   DAY 11 - TASK 1 & TASK 2
+   DAY 12 - TASK 1
+   STATE PERSISTENCE WITH LOCAL STORAGE
    ===================================================== */
 
 
@@ -12,20 +13,103 @@
    ===================================================== */
 
 const APP_NAME =
-    import.meta.env.VITE_APP_NAME || "Hospital Appointment Booking";
+    import.meta.env.VITE_APP_NAME ||
+    "Hospital Appointment Booking";
 
 const APP_ENV =
-    import.meta.env.VITE_APP_ENV || "development";
+    import.meta.env.VITE_APP_ENV ||
+    "development";
 
 const API_TIMEOUT =
-    Number(import.meta.env.VITE_API_TIMEOUT) || 10000;
+    Number(import.meta.env.VITE_API_TIMEOUT) ||
+    10000;
 
 
 /* =====================================================
-   2. STATIC DOCTOR DATA
+   2. STORAGE CONFIGURATION
+   ===================================================== */
+
+const STORAGE_KEYS = {
+    filters: "careplus_filters",
+    appointment: "careplus_appointment",
+    bookmarks: "careplus_bookmarks"
+};
+
+
+/* =====================================================
+   3. SAFE LOCAL STORAGE HELPERS
+   ===================================================== */
+
+function readStorage(key, fallback) {
+
+    try {
+
+        const stored =
+            localStorage.getItem(key);
+
+        if (!stored) {
+            return fallback;
+        }
+
+        return JSON.parse(stored);
+
+    } catch (error) {
+
+        console.warn(
+            `Unable to read localStorage key "${key}":`,
+            error
+        );
+
+        return fallback;
+    }
+}
+
+
+function writeStorage(key, value) {
+
+    try {
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(value)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.warn(
+            `Unable to save localStorage key "${key}":`,
+            error
+        );
+
+        return false;
+    }
+}
+
+
+function removeStorage(key) {
+
+    try {
+
+        localStorage.removeItem(key);
+
+    } catch (error) {
+
+        console.warn(
+            `Unable to remove localStorage key "${key}":`,
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   4. STATIC DOCTOR DATA
    ===================================================== */
 
 const doctors = [
+
     {
         name: "Dr. Ananya Rao",
         specialty: "Cardiologist",
@@ -34,6 +118,7 @@ const doctors = [
         available: true,
         avatar: "👩‍⚕️"
     },
+
     {
         name: "Dr. Rahul Sharma",
         specialty: "Neurologist",
@@ -42,6 +127,7 @@ const doctors = [
         available: true,
         avatar: "👨‍⚕️"
     },
+
     {
         name: "Dr. Priya Reddy",
         specialty: "General Physician",
@@ -50,6 +136,7 @@ const doctors = [
         available: true,
         avatar: "👩‍⚕️"
     },
+
     {
         name: "Dr. Arjun Kumar",
         specialty: "Pediatrician",
@@ -58,6 +145,7 @@ const doctors = [
         available: false,
         avatar: "👨‍⚕️"
     },
+
     {
         name: "Dr. Sneha Patel",
         specialty: "Cardiologist",
@@ -66,6 +154,7 @@ const doctors = [
         available: false,
         avatar: "👩‍⚕️"
     },
+
     {
         name: "Dr. Vikram Singh",
         specialty: "Neurologist",
@@ -74,11 +163,12 @@ const doctors = [
         available: true,
         avatar: "👨‍⚕️"
     }
+
 ];
 
 
 /* =====================================================
-   3. DOM ELEMENTS
+   5. DOM ELEMENTS
    ===================================================== */
 
 const doctorSearch =
@@ -98,6 +188,17 @@ const dashboardStatus =
 
 const noResults =
     document.getElementById("noResults");
+
+const clearStorageButton =
+    document.getElementById("clearStorageButton");
+
+const storageStatus =
+    document.getElementById("storageStatus");
+
+
+/* =====================================================
+   6. APPOINTMENT DOM ELEMENTS
+   ===================================================== */
 
 const appointmentForm =
     document.getElementById("appointmentForm");
@@ -131,7 +232,88 @@ const formMessage =
 
 
 /* =====================================================
-   4. DISPLAY STATIC DOCTORS
+   7. BOOKMARK STATE
+   ===================================================== */
+
+let bookmarkedDoctors =
+    readStorage(
+        STORAGE_KEYS.bookmarks,
+        []
+    );
+
+if (!Array.isArray(bookmarkedDoctors)) {
+    bookmarkedDoctors = [];
+}
+
+
+/* =====================================================
+   8. BOOKMARK HELPERS
+   ===================================================== */
+
+function getDoctorKey(doctor) {
+
+    return [
+        String(doctor.name || ""),
+        String(doctor.specialty || "")
+    ]
+        .join("|")
+        .toLowerCase();
+}
+
+
+function isBookmarked(doctor) {
+
+    return bookmarkedDoctors.includes(
+        getDoctorKey(doctor)
+    );
+}
+
+
+function toggleBookmark(doctor) {
+
+    const key =
+        getDoctorKey(doctor);
+
+    if (isBookmarked(doctor)) {
+
+        bookmarkedDoctors =
+            bookmarkedDoctors.filter(
+                function (item) {
+                    return item !== key;
+                }
+            );
+
+    } else {
+
+        bookmarkedDoctors.push(key);
+    }
+
+    writeStorage(
+        STORAGE_KEYS.bookmarks,
+        bookmarkedDoctors
+    );
+
+    filterDoctors();
+}
+
+
+/* =====================================================
+   9. SAFE HTML
+   ===================================================== */
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =====================================================
+   10. DISPLAY STATIC DOCTORS
    ===================================================== */
 
 function displayDoctors(list) {
@@ -142,10 +324,13 @@ function displayDoctors(list) {
 
     doctorList.innerHTML = "";
 
-    if (!Array.isArray(list) || list.length === 0) {
+    if (
+        !Array.isArray(list) ||
+        list.length === 0
+    ) {
 
         if (noResults) {
-            noResults.style.display = "block";
+            noResults.hidden = false;
         }
 
         if (dashboardStatus) {
@@ -156,14 +341,18 @@ function displayDoctors(list) {
         return;
     }
 
+
     if (noResults) {
-        noResults.style.display = "none";
+        noResults.hidden = true;
     }
 
+
     if (dashboardStatus) {
+
         dashboardStatus.textContent =
             `${list.length} doctor${list.length === 1 ? "" : "s"} found`;
     }
+
 
     list.forEach(function (doctor) {
 
@@ -173,53 +362,108 @@ function displayDoctors(list) {
         card.className =
             "dynamic-doctor-card";
 
-        card.innerHTML = `
-            <div class="dynamic-doctor-top">
 
-                <div class="dynamic-doctor-avatar">
-                    ${doctor.avatar}
-                </div>
+        const top =
+            document.createElement("div");
 
-                <div>
-                    <h3 class="dynamic-doctor-name">
-                        ${doctor.name}
-                    </h3>
+        top.className =
+            "dynamic-doctor-top";
 
-                    <p class="dynamic-doctor-specialty">
-                        ${doctor.specialty}
-                    </p>
-                </div>
-
+        top.innerHTML = `
+            <div class="dynamic-doctor-avatar">
+                ${escapeHtml(doctor.avatar)}
             </div>
 
-            <div class="dynamic-doctor-details">
+            <div>
+                <h3 class="dynamic-doctor-name">
+                    ${escapeHtml(doctor.name)}
+                </h3>
 
-                <span>
-                    🎓 ${doctor.experience}
-                </span>
-
-                <span>
-                    💳 ${doctor.fee}
-                </span>
-
+                <p class="dynamic-doctor-specialty">
+                    ${escapeHtml(doctor.specialty)}
+                </p>
             </div>
+        `;
 
-            <div class="doctor-availability ${
+
+        const details =
+            document.createElement("div");
+
+        details.className =
+            "dynamic-doctor-details";
+
+        details.innerHTML = `
+            <span>
+                🎓 ${escapeHtml(doctor.experience)}
+            </span>
+
+            <span>
+                💳 ${escapeHtml(doctor.fee)}
+            </span>
+        `;
+
+
+        const availability =
+            document.createElement("div");
+
+        availability.className =
+            `doctor-availability ${
                 doctor.available
                     ? "available"
                     : "unavailable"
-            }">
+            }`;
 
-                <span class="availability-indicator"></span>
-
-                ${
-                    doctor.available
-                        ? "Available for Appointment"
-                        : "Currently Unavailable"
-                }
-
-            </div>
+        availability.innerHTML = `
+            <span class="availability-indicator"></span>
+            ${
+                doctor.available
+                    ? "Available for Appointment"
+                    : "Currently Unavailable"
+            }
         `;
+
+
+        const bookmarkButton =
+            document.createElement("button");
+
+        bookmarkButton.type =
+            "button";
+
+        bookmarkButton.className =
+            "bookmark-button";
+
+        const saved =
+            isBookmarked(doctor);
+
+        bookmarkButton.textContent =
+            saved
+                ? "★ Saved"
+                : "☆ Bookmark";
+
+        bookmarkButton.setAttribute(
+            "aria-label",
+            saved
+                ? `Remove ${doctor.name} bookmark`
+                : `Bookmark ${doctor.name}`
+        );
+
+        bookmarkButton.setAttribute(
+            "aria-pressed",
+            String(saved)
+        );
+
+        bookmarkButton.addEventListener(
+            "click",
+            function () {
+                toggleBookmark(doctor);
+            }
+        );
+
+
+        card.appendChild(top);
+        card.appendChild(details);
+        card.appendChild(availability);
+        card.appendChild(bookmarkButton);
 
         doctorList.appendChild(card);
     });
@@ -227,7 +471,101 @@ function displayDoctors(list) {
 
 
 /* =====================================================
-   5. FILTER STATIC DOCTORS
+   11. FILTER STATE
+   ===================================================== */
+
+function saveFilterState() {
+
+    const state = {
+
+        search:
+            doctorSearch
+                ? doctorSearch.value.trim()
+                : "",
+
+        specialty:
+            specialtyFilter
+                ? specialtyFilter.value
+                : "all",
+
+        availability:
+            availabilityFilter
+                ? availabilityFilter.value
+                : "all"
+
+    };
+
+    writeStorage(
+        STORAGE_KEYS.filters,
+        state
+    );
+}
+
+
+function restoreFilterState() {
+
+    const saved =
+        readStorage(
+            STORAGE_KEYS.filters,
+            null
+        );
+
+    if (
+        !saved ||
+        typeof saved !== "object"
+    ) {
+        return;
+    }
+
+
+    if (doctorSearch) {
+
+        doctorSearch.value =
+            typeof saved.search === "string"
+                ? saved.search
+                : "";
+    }
+
+
+    if (specialtyFilter) {
+
+        const valid =
+            Array.from(
+                specialtyFilter.options
+            ).some(
+                function (option) {
+                    return option.value === saved.specialty;
+                }
+            );
+
+        specialtyFilter.value =
+            valid
+                ? saved.specialty
+                : "all";
+    }
+
+
+    if (availabilityFilter) {
+
+        const valid =
+            Array.from(
+                availabilityFilter.options
+            ).some(
+                function (option) {
+                    return option.value === saved.availability;
+                }
+            );
+
+        availabilityFilter.value =
+            valid
+                ? saved.availability
+                : "all";
+    }
+}
+
+
+/* =====================================================
+   12. FILTER DOCTORS
    ===================================================== */
 
 function filterDoctors() {
@@ -247,34 +585,38 @@ function filterDoctors() {
             ? availabilityFilter.value
             : "all";
 
+
     const filteredDoctors =
         doctors.filter(function (doctor) {
 
             const name =
-                String(doctor.name || "").toLowerCase();
+                doctor.name.toLowerCase();
 
             const specialty =
-                String(doctor.specialty || "").toLowerCase();
+                doctor.specialty.toLowerCase();
+
 
             const matchesSearch =
                 name.includes(searchText) ||
                 specialty.includes(searchText);
 
+
             const matchesSpecialty =
                 selectedSpecialty === "all" ||
                 doctor.specialty === selectedSpecialty;
 
-            let matchesAvailability = true;
 
-            if (selectedAvailability === "available") {
-                matchesAvailability =
-                    doctor.available === true;
-            }
+            const matchesAvailability =
+                selectedAvailability === "all" ||
+                (
+                    selectedAvailability === "available" &&
+                    doctor.available === true
+                ) ||
+                (
+                    selectedAvailability === "unavailable" &&
+                    doctor.available === false
+                );
 
-            if (selectedAvailability === "unavailable") {
-                matchesAvailability =
-                    doctor.available === false;
-            }
 
             return (
                 matchesSearch &&
@@ -283,29 +625,39 @@ function filterDoctors() {
             );
         });
 
-    displayDoctors(filteredDoctors);
+
+    saveFilterState();
+
+    displayDoctors(
+        filteredDoctors
+    );
 }
 
 
 /* =====================================================
-   6. SEARCH & FILTER EVENTS
+   13. SEARCH & FILTER EVENTS
    ===================================================== */
 
 if (doctorSearch) {
+
     doctorSearch.addEventListener(
         "input",
         filterDoctors
     );
 }
 
+
 if (specialtyFilter) {
+
     specialtyFilter.addEventListener(
         "change",
         filterDoctors
     );
 }
 
+
 if (availabilityFilter) {
+
     availabilityFilter.addEventListener(
         "change",
         filterDoctors
@@ -314,7 +666,7 @@ if (availabilityFilter) {
 
 
 /* =====================================================
-   7. FORM VALIDATION HELPERS
+   14. FORM VALIDATION
    ===================================================== */
 
 function showError(
@@ -324,12 +676,19 @@ function showError(
 ) {
 
     if (input) {
-        input.classList.add("input-error");
-        input.classList.remove("input-success");
+
+        input.classList.add(
+            "input-error"
+        );
+
+        input.classList.remove(
+            "input-success"
+        );
     }
 
     if (errorElement) {
-        errorElement.textContent = message;
+        errorElement.textContent =
+            message;
     }
 }
 
@@ -340,8 +699,14 @@ function showSuccess(
 ) {
 
     if (input) {
-        input.classList.remove("input-error");
-        input.classList.add("input-success");
+
+        input.classList.remove(
+            "input-error"
+        );
+
+        input.classList.add(
+            "input-success"
+        );
     }
 
     if (errorElement) {
@@ -362,10 +727,17 @@ function clearFormStyles() {
     inputs.forEach(function (input) {
 
         if (input) {
-            input.classList.remove("input-error");
-            input.classList.remove("input-success");
+
+            input.classList.remove(
+                "input-error"
+            );
+
+            input.classList.remove(
+                "input-success"
+            );
         }
     });
+
 
     const errors = [
         nameError,
@@ -384,14 +756,10 @@ function clearFormStyles() {
 
 
 /* =====================================================
-   8. EMAIL VALIDATION
+   15. EMAIL VALIDATION
    ===================================================== */
 
 function isValidEmail(email) {
-
-    if (!email) {
-        return false;
-    }
 
     const pattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -401,7 +769,7 @@ function isValidEmail(email) {
 
 
 /* =====================================================
-   9. DATE VALIDATION
+   16. DATE VALIDATION
    ===================================================== */
 
 function isValidAppointmentDate(value) {
@@ -410,24 +778,39 @@ function isValidAppointmentDate(value) {
         return false;
     }
 
-    const selectedDate =
-        new Date(value + "T00:00:00");
 
-    if (Number.isNaN(selectedDate.getTime())) {
+    const selectedDate =
+        new Date(
+            `${value}T00:00:00`
+        );
+
+
+    if (
+        Number.isNaN(
+            selectedDate.getTime()
+        )
+    ) {
         return false;
     }
+
 
     const today =
         new Date();
 
-    today.setHours(0, 0, 0, 0);
+    today.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
 
     return selectedDate >= today;
 }
 
 
 /* =====================================================
-   10. SET MINIMUM DATE
+   17. MINIMUM DATE
    ===================================================== */
 
 function setMinimumDate() {
@@ -436,32 +819,139 @@ function setMinimumDate() {
         return;
     }
 
+
     const today =
         new Date();
+
 
     const year =
         today.getFullYear();
 
     const month =
-        String(today.getMonth() + 1)
-            .padStart(2, "0");
+        String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
 
     const day =
-        String(today.getDate())
-            .padStart(2, "0");
+        String(
+            today.getDate()
+        ).padStart(2, "0");
+
 
     dateInput.min =
         `${year}-${month}-${day}`;
 }
 
-setMinimumDate();
+
+/* =====================================================
+   18. APPOINTMENT STORAGE
+   ===================================================== */
+
+function saveAppointmentState() {
+
+    const state = {
+
+        name:
+            nameInput
+                ? nameInput.value
+                : "",
+
+        email:
+            emailInput
+                ? emailInput.value
+                : "",
+
+        date:
+            dateInput
+                ? dateInput.value
+                : "",
+
+        department:
+            departmentInput
+                ? departmentInput.value
+                : ""
+
+    };
+
+
+    writeStorage(
+        STORAGE_KEYS.appointment,
+        state
+    );
+}
+
+
+function restoreAppointmentState() {
+
+    const saved =
+        readStorage(
+            STORAGE_KEYS.appointment,
+            null
+        );
+
+
+    if (
+        !saved ||
+        typeof saved !== "object"
+    ) {
+        return;
+    }
+
+
+    if (nameInput) {
+
+        nameInput.value =
+            typeof saved.name === "string"
+                ? saved.name
+                : "";
+    }
+
+
+    if (emailInput) {
+
+        emailInput.value =
+            typeof saved.email === "string"
+                ? saved.email
+                : "";
+    }
+
+
+    if (dateInput) {
+
+        dateInput.value =
+            typeof saved.date === "string"
+                ? saved.date
+                : "";
+    }
+
+
+    if (departmentInput) {
+
+        departmentInput.value =
+            typeof saved.department === "string"
+                ? saved.department
+                : "";
+    }
+}
 
 
 /* =====================================================
-   11. APPOINTMENT FORM
+   19. APPOINTMENT FORM EVENTS
    ===================================================== */
 
 if (appointmentForm) {
+
+    appointmentForm.addEventListener(
+        "input",
+        saveAppointmentState
+    );
+
+
+    appointmentForm.addEventListener(
+        "change",
+        saveAppointmentState
+    );
+
 
     appointmentForm.addEventListener(
         "submit",
@@ -471,13 +961,16 @@ if (appointmentForm) {
 
             clearFormStyles();
 
+
             if (formMessage) {
+
                 formMessage.className =
                     "form-message";
 
                 formMessage.textContent =
                     "";
             }
+
 
             const name =
                 nameInput
@@ -499,12 +992,13 @@ if (appointmentForm) {
                     ? departmentInput.value
                     : "";
 
+
             let valid = true;
 
 
             /* NAME */
 
-            if (name.length === 0) {
+            if (!name) {
 
                 showError(
                     nameInput,
@@ -535,7 +1029,7 @@ if (appointmentForm) {
 
             /* EMAIL */
 
-            if (email.length === 0) {
+            if (!email) {
 
                 showError(
                     emailInput,
@@ -566,7 +1060,7 @@ if (appointmentForm) {
 
             /* DATE */
 
-            if (date.length === 0) {
+            if (!date) {
 
                 showError(
                     dateInput,
@@ -576,7 +1070,9 @@ if (appointmentForm) {
 
                 valid = false;
 
-            } else if (!isValidAppointmentDate(date)) {
+            } else if (
+                !isValidAppointmentDate(date)
+            ) {
 
                 showError(
                     dateInput,
@@ -597,7 +1093,7 @@ if (appointmentForm) {
 
             /* DEPARTMENT */
 
-            if (department.length === 0) {
+            if (!department) {
 
                 showError(
                     departmentInput,
@@ -616,7 +1112,7 @@ if (appointmentForm) {
             }
 
 
-            /* VALIDATION FAILED */
+            /* INVALID */
 
             if (!valid) {
 
@@ -644,9 +1140,18 @@ if (appointmentForm) {
                     `Appointment request submitted successfully for ${name}.`;
             }
 
+
+            removeStorage(
+                STORAGE_KEYS.appointment
+            );
+
+
             appointmentForm.reset();
 
             clearFormStyles();
+
+            setMinimumDate();
+
 
             if (formMessage) {
 
@@ -656,15 +1161,13 @@ if (appointmentForm) {
                 formMessage.textContent =
                     `Appointment request submitted successfully for ${name}.`;
             }
-
-            setMinimumDate();
         }
     );
 }
 
 
 /* =====================================================
-   12. REAL-TIME VALIDATION
+   20. REAL-TIME VALIDATION
    ===================================================== */
 
 if (nameInput) {
@@ -675,6 +1178,7 @@ if (nameInput) {
 
             const value =
                 nameInput.value.trim();
+
 
             if (value.length >= 3) {
 
@@ -702,6 +1206,7 @@ if (emailInput) {
 
             const value =
                 emailInput.value.trim();
+
 
             if (isValidEmail(value)) {
 
@@ -776,7 +1281,96 @@ if (departmentInput) {
 
 
 /* =====================================================
-   13. DAY 10 - PUBLIC API
+   21. CLEAR SAVED STATE
+   ===================================================== */
+
+if (clearStorageButton) {
+
+    clearStorageButton.addEventListener(
+        "click",
+        function () {
+
+            removeStorage(
+                STORAGE_KEYS.filters
+            );
+
+            removeStorage(
+                STORAGE_KEYS.appointment
+            );
+
+            removeStorage(
+                STORAGE_KEYS.bookmarks
+            );
+
+
+            bookmarkedDoctors = [];
+
+
+            if (doctorSearch) {
+                doctorSearch.value = "";
+            }
+
+
+            if (specialtyFilter) {
+                specialtyFilter.value = "all";
+            }
+
+
+            if (availabilityFilter) {
+                availabilityFilter.value = "all";
+            }
+
+
+            if (appointmentForm) {
+                appointmentForm.reset();
+            }
+
+
+            clearFormStyles();
+
+
+            if (formMessage) {
+
+                formMessage.className =
+                    "form-message";
+
+                formMessage.textContent =
+                    "";
+            }
+
+
+            /*
+             * Display cleared state without
+             * immediately saving default filters.
+             */
+
+            displayDoctors(doctors);
+
+
+            if (storageStatus) {
+
+                storageStatus.textContent =
+                    "Saved filters, bookmarks and form inputs cleared.";
+            }
+
+
+            setTimeout(
+                function () {
+
+                    if (storageStatus) {
+                        storageStatus.textContent = "";
+                    }
+
+                },
+                3000
+            );
+        }
+    );
+}
+
+
+/* =====================================================
+   22. PUBLIC API
    ===================================================== */
 
 const API_URL =
@@ -784,7 +1378,7 @@ const API_URL =
 
 
 /* =====================================================
-   14. API DOM ELEMENTS
+   23. API DOM ELEMENTS
    ===================================================== */
 
 const apiDoctorList =
@@ -810,7 +1404,7 @@ const retryApiButton =
 
 
 /* =====================================================
-   15. API LOADING STATE
+   24. API LOADING
    ===================================================== */
 
 function showApiLoading() {
@@ -832,6 +1426,7 @@ function showApiLoading() {
     }
 
     if (apiStatus) {
+
         apiStatus.textContent =
             "Loading doctor data from public API...";
     }
@@ -839,7 +1434,7 @@ function showApiLoading() {
 
 
 /* =====================================================
-   16. API ERROR STATE
+   25. API ERROR
    ===================================================== */
 
 function showApiError(message) {
@@ -861,11 +1456,13 @@ function showApiError(message) {
     }
 
     if (apiStatus) {
+
         apiStatus.textContent =
             "Unable to load doctor data.";
     }
 
     if (apiErrorMessage) {
+
         apiErrorMessage.textContent =
             message;
     }
@@ -873,7 +1470,7 @@ function showApiError(message) {
 
 
 /* =====================================================
-   17. API EMPTY STATE
+   26. API EMPTY
    ===================================================== */
 
 function showApiEmpty() {
@@ -895,6 +1492,7 @@ function showApiEmpty() {
     }
 
     if (apiStatus) {
+
         apiStatus.textContent =
             "The API returned no doctor records.";
     }
@@ -902,7 +1500,7 @@ function showApiEmpty() {
 
 
 /* =====================================================
-   18. CONVERT API USER
+   27. CONVERT API USER
    ===================================================== */
 
 function convertUserToDoctor(
@@ -917,10 +1515,12 @@ function convertUserToDoctor(
         "Pediatrician"
     ];
 
+
     const avatars = [
         "👨‍⚕️",
         "👩‍⚕️"
     ];
+
 
     const name =
         user &&
@@ -928,11 +1528,13 @@ function convertUserToDoctor(
             ? user.name
             : `Hospital Doctor ${index + 1}`;
 
+
     const email =
         user &&
         typeof user.email === "string"
             ? user.email
             : "Email not available";
+
 
     const city =
         user &&
@@ -940,6 +1542,7 @@ function convertUserToDoctor(
         typeof user.address.city === "string"
             ? user.address.city
             : "City not available";
+
 
     return {
 
@@ -975,7 +1578,7 @@ function convertUserToDoctor(
 
 
 /* =====================================================
-   19. DISPLAY API DOCTORS
+   28. DISPLAY API DOCTORS
    ===================================================== */
 
 function displayApiDoctors(list) {
@@ -984,15 +1587,20 @@ function displayApiDoctors(list) {
         return;
     }
 
+
     apiDoctorList.innerHTML = "";
+
 
     if (
         !Array.isArray(list) ||
         list.length === 0
     ) {
+
         showApiEmpty();
+
         return;
     }
+
 
     list.forEach(function (doctor) {
 
@@ -1002,67 +1610,132 @@ function displayApiDoctors(list) {
         card.className =
             "dynamic-doctor-card";
 
-        card.innerHTML = `
 
-            <div class="dynamic-doctor-top">
+        const top =
+            document.createElement("div");
 
-                <div class="dynamic-doctor-avatar">
-                    ${doctor.avatar}
-                </div>
+        top.className =
+            "dynamic-doctor-top";
 
-                <div>
 
-                    <h3 class="dynamic-doctor-name">
-                        ${doctor.name}
-                    </h3>
-
-                    <p class="dynamic-doctor-specialty">
-                        ${doctor.specialty}
-                    </p>
-
-                </div>
-
+        top.innerHTML = `
+            <div class="dynamic-doctor-avatar">
+                ${escapeHtml(doctor.avatar)}
             </div>
 
-            <div class="dynamic-doctor-details">
+            <div>
+                <h3 class="dynamic-doctor-name">
+                    ${escapeHtml(doctor.name)}
+                </h3>
 
-                <span>
-                    🎓 ${doctor.experience}
-                </span>
-
-                <span>
-                    💳 ${doctor.fee}
-                </span>
-
-                <span>
-                    📧 ${doctor.email}
-                </span>
-
-                <span>
-                    📍 ${doctor.city}
-                </span>
-
-            </div>
-
-            <div class="doctor-availability ${
-                doctor.available
-                    ? "available"
-                    : "unavailable"
-            }">
-
-                <span class="availability-indicator"></span>
-
-                ${
-                    doctor.available
-                        ? "Available for Appointment"
-                        : "Currently Unavailable"
-                }
-
+                <p class="dynamic-doctor-specialty">
+                    ${escapeHtml(doctor.specialty)}
+                </p>
             </div>
         `;
 
+
+        const details =
+            document.createElement("div");
+
+        details.className =
+            "dynamic-doctor-details";
+
+
+        details.innerHTML = `
+            <span>
+                🎓 ${escapeHtml(doctor.experience)}
+            </span>
+
+            <span>
+                💳 ${escapeHtml(doctor.fee)}
+            </span>
+
+            <span>
+                📧 ${escapeHtml(doctor.email)}
+            </span>
+
+            <span>
+                📍 ${escapeHtml(doctor.city)}
+            </span>
+        `;
+
+
+        const availability =
+            document.createElement("div");
+
+        availability.className =
+            `doctor-availability ${
+                doctor.available
+                    ? "available"
+                    : "unavailable"
+            }`;
+
+
+        availability.innerHTML = `
+            <span class="availability-indicator"></span>
+            ${
+                doctor.available
+                    ? "Available for Appointment"
+                    : "Currently Unavailable"
+            }
+        `;
+
+
+        const bookmarkButton =
+            document.createElement("button");
+
+        bookmarkButton.type =
+            "button";
+
+        bookmarkButton.className =
+            "bookmark-button";
+
+
+        const saved =
+            isBookmarked(doctor);
+
+
+        bookmarkButton.textContent =
+            saved
+                ? "★ Saved"
+                : "☆ Bookmark";
+
+
+        bookmarkButton.setAttribute(
+            "aria-label",
+            saved
+                ? `Remove ${doctor.name} bookmark`
+                : `Bookmark ${doctor.name}`
+        );
+
+
+        bookmarkButton.setAttribute(
+            "aria-pressed",
+            String(saved)
+        );
+
+
+        bookmarkButton.addEventListener(
+            "click",
+            function () {
+
+                toggleBookmarkForApi(
+                    doctor,
+                    list
+                );
+            }
+        );
+
+
+        card.appendChild(top);
+        card.appendChild(details);
+        card.appendChild(availability);
+        card.appendChild(bookmarkButton);
+
         apiDoctorList.appendChild(card);
     });
+
 
     if (apiLoading) {
         apiLoading.hidden = true;
@@ -1076,6 +1749,7 @@ function displayApiDoctors(list) {
         apiEmpty.hidden = true;
     }
 
+
     if (apiStatus) {
 
         apiStatus.textContent =
@@ -1085,7 +1759,47 @@ function displayApiDoctors(list) {
 
 
 /* =====================================================
-   20. FETCH WITH TIMEOUT
+   29. API BOOKMARK
+   ===================================================== */
+
+function toggleBookmarkForApi(
+    doctor,
+    list
+) {
+
+    const key =
+        getDoctorKey(doctor);
+
+
+    if (
+        bookmarkedDoctors.includes(key)
+    ) {
+
+        bookmarkedDoctors =
+            bookmarkedDoctors.filter(
+                function (item) {
+                    return item !== key;
+                }
+            );
+
+    } else {
+
+        bookmarkedDoctors.push(key);
+    }
+
+
+    writeStorage(
+        STORAGE_KEYS.bookmarks,
+        bookmarkedDoctors
+    );
+
+
+    displayApiDoctors(list);
+}
+
+
+/* =====================================================
+   30. FETCH WITH TIMEOUT
    ===================================================== */
 
 async function fetchWithTimeout(
@@ -1096,6 +1810,7 @@ async function fetchWithTimeout(
     const controller =
         new AbortController();
 
+
     const timeoutId =
         setTimeout(
             function () {
@@ -1103,6 +1818,7 @@ async function fetchWithTimeout(
             },
             timeout
         );
+
 
     try {
 
@@ -1115,6 +1831,7 @@ async function fetchWithTimeout(
                 }
             );
 
+
         return response;
 
     } finally {
@@ -1125,12 +1842,17 @@ async function fetchWithTimeout(
 
 
 /* =====================================================
-   21. FETCH API DATA
+   31. FETCH API DATA
    ===================================================== */
 
 async function fetchDoctorsFromApi() {
 
     showApiLoading();
+
+
+    const startTime =
+        performance.now();
+
 
     try {
 
@@ -1140,6 +1862,19 @@ async function fetchDoctorsFromApi() {
                 API_TIMEOUT
             );
 
+
+        const responseTime =
+            Math.round(
+                performance.now() -
+                startTime
+            );
+
+
+        console.log(
+            `API response time: ${responseTime}ms`
+        );
+
+
         if (!response.ok) {
 
             throw new Error(
@@ -1147,8 +1882,10 @@ async function fetchDoctorsFromApi() {
             );
         }
 
+
         const data =
             await response.json();
+
 
         if (!Array.isArray(data)) {
 
@@ -1157,26 +1894,34 @@ async function fetchDoctorsFromApi() {
             );
         }
 
+
         if (data.length === 0) {
 
             showApiEmpty();
+
             return;
         }
 
-        const validUsers =
-            data.filter(function (user) {
 
-                return (
-                    user !== null &&
-                    typeof user === "object"
-                );
-            });
+        const validUsers =
+            data.filter(
+                function (user) {
+
+                    return (
+                        user !== null &&
+                        typeof user === "object"
+                    );
+                }
+            );
+
 
         if (validUsers.length === 0) {
 
             showApiEmpty();
+
             return;
         }
+
 
         const apiDoctors =
             validUsers.map(
@@ -1189,6 +1934,7 @@ async function fetchDoctorsFromApi() {
                 }
             );
 
+
         displayApiDoctors(
             apiDoctors
         );
@@ -1200,7 +1946,11 @@ async function fetchDoctorsFromApi() {
             error
         );
 
-        if (error.name === "AbortError") {
+
+        if (
+            error &&
+            error.name === "AbortError"
+        ) {
 
             showApiError(
                 "The API request timed out. Please try again."
@@ -1208,6 +1958,7 @@ async function fetchDoctorsFromApi() {
 
             return;
         }
+
 
         showApiError(
             "Could not retrieve doctor information. Please check your internet connection and try again."
@@ -1217,7 +1968,7 @@ async function fetchDoctorsFromApi() {
 
 
 /* =====================================================
-   22. RETRY BUTTON
+   32. RETRY API
    ===================================================== */
 
 if (retryApiButton) {
@@ -1230,12 +1981,18 @@ if (retryApiButton) {
 
 
 /* =====================================================
-   23. INITIAL PAGE LOAD
+   33. INITIAL PAGE LOAD
    ===================================================== */
 
 document.addEventListener(
     "DOMContentLoaded",
     function () {
+
+        setMinimumDate();
+
+        restoreFilterState();
+
+        restoreAppointmentState();
 
         filterDoctors();
 
@@ -1246,7 +2003,7 @@ document.addEventListener(
 
 
 /* =====================================================
-   24. ENVIRONMENT INFORMATION
+   34. ENVIRONMENT INFORMATION
    ===================================================== */
 
 console.log(
@@ -1259,4 +2016,8 @@ console.log(
 
 console.log(
     `API Timeout: ${API_TIMEOUT}ms`
+);
+
+console.log(
+    "Day 12 State Persistence: Local Storage enabled."
 );

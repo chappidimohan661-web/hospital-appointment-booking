@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +8,7 @@
 
     <meta
         name="description"
-        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering, appointment booking and asynchronous API data."
+        content="Interactive Hospital Appointment Booking dashboard with doctor search, filtering, bookmarks, appointment booking, local storage persistence and asynchronous API data."
     >
 
     <title>CarePlus Hospital | Appointment Booking</title>
@@ -145,9 +146,7 @@
 
                     <article class="service-card">
                         <div class="service-icon">🩺</div>
-
                         <h3>General Consultation</h3>
-
                         <p>
                             Consult experienced doctors for your
                             general healthcare needs.
@@ -156,9 +155,7 @@
 
                     <article class="service-card">
                         <div class="service-icon">❤️</div>
-
                         <h3>Cardiology</h3>
-
                         <p>
                             Professional heart care and cardiovascular
                             health consultations.
@@ -167,9 +164,7 @@
 
                     <article class="service-card">
                         <div class="service-icon">🧠</div>
-
                         <h3>Neurology</h3>
-
                         <p>
                             Expert care for neurological conditions
                             and brain health.
@@ -178,9 +173,7 @@
 
                     <article class="service-card">
                         <div class="service-icon">👶</div>
-
                         <h3>Pediatrics</h3>
-
                         <p>
                             Specialized healthcare services for
                             children and young patients.
@@ -226,9 +219,7 @@
 
                             <span>Cardiologist</span>
 
-                            <p>
-                                12+ years experience
-                            </p>
+                            <p>12+ years experience</p>
 
                         </div>
 
@@ -246,9 +237,7 @@
 
                             <span>Neurologist</span>
 
-                            <p>
-                                10+ years experience
-                            </p>
+                            <p>10+ years experience</p>
 
                         </div>
 
@@ -266,9 +255,7 @@
 
                             <span>General Physician</span>
 
-                            <p>
-                                8+ years experience
-                            </p>
+                            <p>8+ years experience</p>
 
                         </div>
 
@@ -289,7 +276,7 @@
                 <div class="section-heading">
 
                     <span class="eyebrow">
-                        Interactive Dashboard
+                        Day 12 - Task 1
                     </span>
 
                     <h2>
@@ -297,8 +284,9 @@
                     </h2>
 
                     <p>
-                        Search and filter doctors in real-time based
-                        on their name, specialty, and availability.
+                        Search and filter doctors in real-time.
+                        Your filters and bookmarks are automatically
+                        saved in browser storage.
                     </p>
 
                 </div>
@@ -368,17 +356,37 @@
                                 All Doctors
                             </option>
 
-                            <option value="Available">
+                            <option value="available">
                                 Available
                             </option>
 
-                            <option value="Unavailable">
+                            <option value="unavailable">
                                 Unavailable
                             </option>
 
                         </select>
 
                     </div>
+
+                </div>
+
+
+                <!-- STORAGE CONTROLS -->
+                <div class="storage-controls">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="clearStorageButton"
+                    >
+                        Clear Saved State
+                    </button>
+
+                    <span
+                        id="storageStatus"
+                        aria-live="polite"
+                    >
+                    </span>
 
                 </div>
 
@@ -427,10 +435,7 @@
         </section>
 
 
-        <!-- =================================================
-             DAY 10 - TASK 1
-             ASYNCHRONOUS FETCH OPERATIONS
-             ================================================= -->
+        <!-- ================= API DOCTORS ================= -->
         <section class="dashboard section" id="api-doctors">
 
             <div class="container">
@@ -453,7 +458,6 @@
                 </div>
 
 
-                <!-- API STATUS -->
                 <div
                     class="dashboard-status"
                     id="apiStatus"
@@ -463,11 +467,11 @@
                 </div>
 
 
-                <!-- API LOADING -->
                 <div
                     class="no-results"
                     id="apiLoading"
                 >
+
                     <div class="no-results-icon">
                         ⏳
                     </div>
@@ -480,10 +484,10 @@
                         Please wait while doctor information is
                         retrieved from the API.
                     </p>
+
                 </div>
 
 
-                <!-- API DOCTORS -->
                 <div
                     class="dynamic-doctor-grid"
                     id="apiDoctorList"
@@ -491,12 +495,12 @@
                 </div>
 
 
-                <!-- API ERROR -->
                 <div
                     class="no-results"
                     id="apiError"
                     hidden
                 >
+
                     <div class="no-results-icon">
                         ⚠️
                     </div>
@@ -517,15 +521,16 @@
                     >
                         Try Again
                     </button>
+
                 </div>
 
 
-                <!-- API EMPTY RESPONSE -->
                 <div
                     class="no-results"
                     id="apiEmpty"
                     hidden
                 >
+
                     <div class="no-results-icon">
                         🔍
                     </div>
@@ -537,6 +542,7 @@
                     <p>
                         The API returned no doctor records.
                     </p>
+
                 </div>
 
             </div>
@@ -583,7 +589,6 @@
                 </div>
 
 
-                <!-- APPOINTMENT FORM -->
                 <form
                     class="appointment-form"
                     id="appointmentForm"
@@ -615,8 +620,7 @@
                         <small
                             class="field-error"
                             id="nameError"
-                        >
-                        </small>
+                        ></small>
 
                     </div>
 
@@ -638,8 +642,7 @@
                         <small
                             class="field-error"
                             id="emailError"
-                        >
-                        </small>
+                        ></small>
 
                     </div>
 
@@ -661,8 +664,7 @@
                             <small
                                 class="field-error"
                                 id="dateError"
-                            >
-                            </small>
+                            ></small>
 
                         </div>
 
@@ -703,8 +705,7 @@
                             <small
                                 class="field-error"
                                 id="departmentError"
-                            >
-                            </small>
+                            ></small>
 
                         </div>
 
@@ -736,9 +737,7 @@
                         01
                     </span>
 
-                    <h3>
-                        Patient First
-                    </h3>
+                    <h3>Patient First</h3>
 
                     <p>
                         We focus on providing comfortable,
@@ -754,9 +753,7 @@
                         02
                     </span>
 
-                    <h3>
-                        Expert Care
-                    </h3>
+                    <h3>Expert Care</h3>
 
                     <p>
                         Our specialists bring experience and
@@ -772,9 +769,7 @@
                         03
                     </span>
 
-                    <h3>
-                        Easy Access
-                    </h3>
+                    <h3>Easy Access</h3>
 
                     <p>
                         Simple appointment booking helps you
@@ -821,29 +816,12 @@
 
             <div class="footer-links">
 
-                <a href="#home">
-                    Home
-                </a>
-
-                <a href="#services">
-                    Services
-                </a>
-
-                <a href="#doctors">
-                    Doctors
-                </a>
-
-                <a href="#dashboard">
-                    Find Doctor
-                </a>
-
-                <a href="#api-doctors">
-                    API Doctors
-                </a>
-
-                <a href="#appointment">
-                    Appointments
-                </a>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#dashboard">Find Doctor</a>
+                <a href="#api-doctors">API Doctors</a>
+                <a href="#appointment">Appointments</a>
 
             </div>
 
@@ -861,8 +839,9 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <script type="module" src="/script.js"></script>
 
 </body>
 
 </html>
+```
